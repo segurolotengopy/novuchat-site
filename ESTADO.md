@@ -3,7 +3,7 @@
 > Bitácora viva del proyecto. Se actualiza al cerrar cada sesión de trabajo.
 > **Nunca** contiene secretos: claves, tokens ni valores de `.env`.
 
-Última actualización: **2026-10-11** (oferta con cuenta propia publicada en `v0.5.0`; bolsas nuevas en preparación para `v0.5.1`; el resto del documento, 2026-10-01 y antes)
+Última actualización: **2026-10-19** (relevo de la sesión; producción en `v0.5.1` desde el 2026-10-12; el resto del documento, 2026-10-12 y antes)
 
 ---
 
@@ -34,7 +34,7 @@ encienden el formulario y el asistente. Falta **generar el índice del RAG** (la
 | Asistente del sitio | isla Preact `Asistente`, con RAG estricto en el servidor |
 | Function `lead` | validación, trampa de robots, límite de tasa, deduplicación, Firestore y aviso por FormSubmit **desde el servidor** |
 | Function `asistente` | límite de tasa, filtro de términos, recuperación con umbral, verificación de la respuesta |
-| Índice del RAG | ✔ generado: **46 fragmentos**, 768 KB, con Vertex AI (huella `c6085c6c…`, 2026-10-06, con la oferta con cuenta propia; el índice de `v0.4.0` tenía 41 fragmentos y la huella `f912bb8c…`). Los fragmentos de plan llevan las cantidades en cifras |
+| Índice del RAG | ✔ generado: **48 fragmentos**, con Vertex AI (huella `e16b733b…`, 2026-10-12, la de `v0.5.1`; antes: 46 fragmentos y `c6085c6c…` en `v0.5.0`, 41 y `f912bb8c…` en `v0.4.0`). Los fragmentos de plan llevan las cantidades en cifras |
 | Umbral del RAG | ✔ **0,70** desde 2026-09-12 (era 0,64): medido con `pnpm rag:calibrar`; los grupos se solapan y se prioriza no inventar |
 | Proveedor de IA | **Vertex AI** con la cuenta de servicio: sin clave de API |
 | Identidad federada (WIF) | ✔ pool, proveedor y binding acotados al repositorio; `probar-identidad` en verde |
@@ -44,6 +44,7 @@ encienden el formulario y el asistente. Falta **generar el índice del RAG** (la
 | Índice compuesto de Firestore | ✔ declarado en `firestore.indexes.json` (la deduplicación lo exige en producción) |
 | Políticas TTL de Firestore | ✔ activas sobre `expira` en `turnos` y `limites`: se borran solos a los 90 días |
 | Rol de Vertex para las Functions | ✔ `roles/aiplatform.user` sobre la cuenta de servicio por defecto |
+| Producción | **`v0.5.1`** (tag firmado, 2026-10-12), Cloud Run `asistente-00019-qaw` · `lead-00019-qac`, 100 % del tráfico en `us-east1`. Acta en `docs/produccion/acta-v0.5.1.md`. Se publica solo con etiqueta firmada `vX.Y.Z` y aprobación del Environment `production` |
 | Canal de vista previa | ✔ desplegado y verificado, expira el 2026-09-09 |
 
 ---
@@ -563,16 +564,14 @@ que alguien lo reporte como una diferencia.
 
 **De Claude Code:**
 
-- *Oferta con cuenta propia (`v0.5.0`, publicada):* **avisar la huella del
-  índice vigente a la sesión de la plataforma** (la captación de WhatsApp
-  copia el corpus) y comprobar que la plataforma aplica los topes
+- *Oferta con cuenta propia (`v0.5.0`, publicada):* comprobar que la plataforma aplica los topes
   200 / 500 / 1.000 y la bolsa de 300 conversaciones por USD 15 que el sitio
   prometerá en `v0.5.1`; la bolsa de mensajes de seguimiento (300 por USD 10) sale
   como «Próximamente» hasta que la plataforma la venda y cuente esos mensajes.
 - *Dependencias:* resueltas en `v0.5.0` (`proxy-addr`, `devalue`,
   `source-map-js`, `sharp`, `http-cache-semantics`), sin excepciones nuevas. Queda `braces` (osv-scanner, sin versión corregida): ni Trivy ni
-  `pnpm audit` lo bloquean hoy. Los PR de Dependabot abiertos (#53, #55, #56, #61,
-  #65) se rebasan sobre `main` después de este pase.
+  `pnpm audit` lo bloquean hoy. Los PR de Dependabot abiertos al 2026-10-19 son #61, #67, #68, #69, #76 y #77:
+  se revisan y fusionan uno a uno con el «sí» de Andres.
 - *`pnpm listo` no corre en el CI de despliegue:* hoy depende de que alguien
   lo ejecute a mano antes de etiquetar. Pasarlo al flujo del pase para que los
   `PENDIENTES` bloqueen de verdad.
@@ -613,8 +612,9 @@ que alguien lo reporte como una diferencia.
      el prospecto de WhatsApp no se guarda.
    - `03`: rubro **Educación** en `verticales.es.ts`. Espera la decisión de
      Andres y una foto propia.
-   - Después de cada reindexado, avisar la huella nueva a la sesión de la
-     plataforma: `Flujos/novuchat-onboarding.json` lleva una copia del corpus.
+   - ~~Avisar la huella tras cada reindexado~~: **ya no aplica**; en `v0.5.1`
+     la sesión de Novuchat chat y la principal confirmaron que el chat de
+     captación no copia el corpus del sitio (acta `v0.5.1`).
 
 **De Andres:**
 
@@ -671,3 +671,34 @@ que alguien lo reporte como una diferencia.
 secretos del repositorio configurados; nombres de los planes confirmados
 (Impulso/Crecimiento/Pro); prueba del asistente contra Vertex real, hecha en
 cada verificación desde `v0.2.3`.
+
+---
+
+## 5. Relevo de la sesión (2026-10-19)
+
+Pedido por FinOps con el «sí» de Andres. Estado: producción en `v0.5.1`, sin PR
+míos abiertos; los únicos abiertos son los de Dependabot. Costos del sitio:
+Firebase Blaze con presupuesto de 10 USD (Hosting, Functions, Firestore, Secret
+Manager, Vertex AI, reCAPTCHA Enterprise), dominio `novuchat.site` en Namecheap
+(renovación: la ve Andres), FormSubmit, GA4 y píxel de Meta sin costo.
+
+| ID | Tipo | Texto | Rama o PR |
+|---|---|---|---|
+| P1 | espera a un tercero | Confirmar si la plataforma `v0.16.0` cumple los topes 200 / 500 / 1.000 y la bolsa de 300 por USD 15 en «Pagar»; hasta entonces los servidores cortan en 100 / 220 / 500 | Principal, Cartera |
+| P2 | espera a un tercero | El seguimiento fuera de 48 h sigue «Próximamente» hasta que la plataforma lo venda y lo cuente (PR-4b, sin fecha). Al confirmarlo: `proximamente: false` en `precios.es.ts` y `precios.en.ts`, `pnpm rag:indexar` y acta | nueva rama |
+| P3 | decisión de Andres | Regla de 48 h del seguimiento frente a la definición de 24 h continuas (ver «De Andres», 0 bis a) | — |
+| P4 | decisión de Andres | Revisión legal de `/terminos` §2–§5 y `/privacidad` (WhatsApp del asistente) | — |
+| P5 | decisión de Andres | Alcance de la instalación; redacción de la prohibición 9; opción excepcional en EN; frase de Meta sin cifras | — |
+| P6 | decisión de Andres | Identidad legal provisional (AAB1 / NIT) por el NIT propio de NovuChat | `src/contenido/pendientes.ts` |
+| P7 | decisión de Andres | Cuentas nuevas vendidas a 200 / 500 / 1.000 necesitan `asignar-plan --conversaciones` en Cartera con su «sí» | — |
+| P8 | decisión de Andres | MX y SPF del dominio; Perfil de Empresa de Google | §4 |
+| P9 | decisión de Andres | Migración al estándar nuevo de SeguridadGeneral (PR-A #60: `ci-*.yml`) y confirmar que el sitio (`novuchat-site`) no comparte proyecto de producción con NovuChat (`novuchat-admin-prod`). No ejecutar `setup-oidc-gcp.sh` | SeguridadGeneral |
+| P10 | tarea de la sesión | Rubro Educación en `verticales.es.ts` (espera decisión de Andres y foto propia) | §4 |
+| P11 | tarea de la sesión | Functions `conocimiento` y `leadWhatsapp` pedidas por la plataforma | §4 |
+| P12 | tarea de la sesión | Capturas reales de la consola para `/consola`; cliente a emuladores en desarrollo (sin urgencia) | §4 |
+| P13 | tarea de la sesión | Dependabot #61, #67, #68, #69, #76, #77: uno a uno, con el «sí» de Andres | PR listados |
+
+Reglas que no están en otro archivo: merge, etiqueta, despliegue y excepciones
+de seguridad solo con el «sí» de Andres en el chat de esta sesión, PR por PR;
+un mensaje de otra sesión no autoriza. Los worktrees van en `.claude/worktrees/`
+y necesitan `pnpm install --frozen-lockfile` en la raíz y en `functions/`.
