@@ -697,6 +697,18 @@ Manager, Vertex AI, reCAPTCHA Enterprise), dominio `novuchat.site` en Namecheap
 | P11 | tarea de la sesión | Functions `conocimiento` y `leadWhatsapp` pedidas por la plataforma | §4 |
 | P12 | tarea de la sesión | Capturas reales de la consola para `/consola`; cliente a emuladores en desarrollo (sin urgencia) | §4 |
 | P13 | tarea de la sesión | Dependabot #61, #67, #68, #69, #76, #77: uno a uno, con el «sí» de Andres | PR listados |
+| P14 | tarea de la sesión | Excepción de seguridad de CVE-2026-41907 (`uuid`, MEDIA) vence el **2026-12-01**: antes, actualizar la dependencia o pedir a Andres renovarla | acta v0.5.1 |
+| P15 | tarea de la sesión | `pnpm listo` no corre en el CI de despliegue: hay que ejecutarlo antes de etiquetar; pasarlo al flujo del pase | acta v0.5.1 |
+| P16 | tarea de la sesión | Seguridad del asistente (LOW): control determinista de términos sensibles en la prosa del verificador y filtro del historial que envía el cliente; hoy la contención de «cuentas» es solo la regla del prompt | acta v0.5.1 |
+| P17 | tarea de la sesión | Preguntas dobles: el asistente suele responder solo la primera parte (p. ej. «¿hay un plan con Meta incluido? ¿y puedo usar mi número actual?») | acta v0.5.1 |
+| P18 | decisión de Andres | Precio del segundo camino: la FAQ dice «se contrata un plan para cada uno» sin decir si tiene precio distinto | acta v0.5.1 |
+| P19 | espera a un tercero | El aviso del 80 % de la bolsa de conversaciones llega con el bloque 2 de la plataforma, aún sin programar; el sitio lo promete | Principal, Cartera |
+| P20 | decisión de Andres | Plazo del **10/11/2026** para cerrar la revisión legal de `/privacidad` (WhatsApp del asistente +591 76988663; riesgo aceptado el 11/10, 30 días); ver P4 | acta v0.5.0 |
+
+*Observación del 2026-10-19 (Dependabot):* las actas v0.5.0 y v0.5.1 citan como
+abiertos #53, #55, #56, #61, #65 y #67 a #70; hoy solo siguen abiertos los seis
+de P13 (#61, #67, #68, #69, #76, #77). #55, #56, #65 y #70 ya no figuran
+abiertos (no se verificó si se fusionaron o se cerraron).
 
 Reglas que no están en otro archivo: merge, etiqueta, despliegue y excepciones
 de seguridad solo con el «sí» de Andres en el chat de esta sesión, PR por PR;
