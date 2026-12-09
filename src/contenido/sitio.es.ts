@@ -48,6 +48,7 @@ export const sitio: Sitio = {
         { texto: 'Comercio y Retail', ruta: '/soluciones/comercio' },
         { texto: 'La consola', ruta: '/consola' },
         { texto: 'La plataforma', ruta: '/plataforma' },
+        { texto: 'NovuTienda', ruta: '/novutienda' },
         { texto: 'Precios', ruta: '/precios' },
       ],
     },

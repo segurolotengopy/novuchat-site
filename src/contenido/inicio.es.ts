@@ -215,3 +215,60 @@ export const cierre = {
   bajada:
     'Te mostramos el asistente funcionando con los servicios y los precios de tu propio negocio. Sin compromiso.',
 };
+
+/**
+ * miniCRM (sección de la portada). Datos de la sesión de NovuChat (2026-12-09),
+ * tomados del módulo y del código. Decisión de Andres (2026-12-09): «incluido
+ * en todos los planes». Nada de «tiempo real», «CRM completo», «nunca se pierde
+ * un contacto», «sincroniza en ambos sentidos» ni que el asistente haga
+ * seguimiento por su cuenta. Los ejemplos son ficticios.
+ */
+export const miniCrm = {
+  titulo: 'miniCRM: cada contacto, en una hoja de Google tuya',
+  etiqueta: 'Incluido en todos los planes',
+  bajada:
+    'El asistente anota a cada persona que te escribe en una hoja de Google de tu negocio, con lo que pidió y un resumen de la conversación. Tú la abres, la ordenas y le agregas tus propias columnas. No es un programa nuevo que aprender: es una hoja que ya sabes usar.',
+  puntos: [
+    {
+      titulo: 'Una fila por conversación',
+      texto:
+        'El asistente crea una fila por conversación, no por mensaje, y la va completando mientras el cliente escribe: nombre, teléfono, qué pidió, día y horario que prefiere, un resumen y si hizo falta pasar la conversación a tu equipo.',
+    },
+    {
+      titulo: 'Columnas tuyas, que nunca pisa',
+      texto:
+        'Valor, responsable, estado, próxima acción y tu propio diagnóstico son columnas de tu equipo: el asistente nunca las sobrescribe. Si corriges un nombre, queda tu corrección.',
+    },
+    {
+      titulo: 'Hasta 5 personas con acceso',
+      texto:
+        'Compartes la hoja con hasta 5 cuentas de Gmail de tu equipo. Desde la consola hay un botón «Abrir miniCRM».',
+    },
+    {
+      titulo: 'Lo que conviene saber',
+      texto:
+        'La hoja se actualiza durante la conversación, con algo de demora, y el asistente no lee lo que escribe tu equipo. Si editas a mano una columna que llena el asistente, puede reescribirse en la siguiente actualización.',
+    },
+  ],
+  ejemploTitulo: 'Un ejemplo, con negocios ficticios',
+  ejemploColumnas: ['ID', 'Fecha', 'Nombre', 'Negocio', 'Teléfono', 'Etapa', 'Qué pidió', 'Resumen', 'Derivación'],
+  ejemploFilas: [
+    ['L-0001', '02/12/2026', 'Carla M.', 'Salón Aurora', '59170000001', 'Nuevo', 'Corte y color', 'Pidió corte y color para el sábado, por la tarde', 'No'],
+    ['L-0002', '02/12/2026', 'Jorge P.', 'Parrilla El Fogón', '59170000002', 'Nuevo', 'Parrillada familiar', 'Consultó el precio de una parrillada para 6', 'Sí'],
+  ],
+  ejemploNota:
+    'Datos de ejemplo. Los valores de cada columna, como las etapas, los define cada negocio.',
+  proximamente: {
+    etiqueta: 'Próximamente',
+    texto:
+      'Moneda y listas configurables desde la consola, dar acceso a la hoja desde la consola y tableros o reportes. Todavía no existen.',
+  },
+};
+
+/** NovuTienda en la portada. */
+export const novutiendaPortada = {
+  titulo: 'NovuTienda: para comercios que venden productos',
+  bajada:
+    'Un sitio de ventas con tu dominio, inventario con varios almacenes, caja con arqueo y recibos, todo en un panel y conectado a tu asistente de WhatsApp. Conoce todo lo que incluye.',
+  cta: 'Conocer NovuTienda',
+};

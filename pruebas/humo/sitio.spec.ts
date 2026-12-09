@@ -26,6 +26,7 @@ const RUTAS = [
   '/soluciones/comercio',
   '/consola',
   '/plataforma',
+  '/novutienda',
   '/precios',
   '/demo',
   '/nosotros',
@@ -37,6 +38,7 @@ const RUTAS = [
   '/en/precios',
   '/en/consola',
   '/en/plataforma',
+  '/en/novutienda',
   '/en/contacto',
   '/en/privacidad',
 ];
