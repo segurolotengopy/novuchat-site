@@ -3,7 +3,17 @@
 > Bitácora viva del proyecto. Se actualiza al cerrar cada sesión de trabajo.
 > **Nunca** contiene secretos: claves, tokens ni valores de `.env`.
 
-Última actualización: **2026-11-04** (`v0.5.5` publicada: funciones nuevas de la plataforma en `/consola` y `/como-funciona`; el resto del documento, 2026-10-12 y antes)
+Última actualización: **2026-12-10** (`v0.5.9` publicada)
+
+## 0. Novedades desde `v0.5.5` (lo de abajo es anterior y puede estar superado)
+
+- `v0.5.6` a `v0.5.8`: página `/plataforma` y capturas reales en `/consola` (actas en `docs/produccion/`).
+- `v0.5.9`: `/novutienda` y `/en/novutienda`, sección miniCRM y NovuTienda en la portada, índice del asistente con 59 fragmentos.
+- Decisiones de Andres: miniCRM incluido en todos los planes; NovuTienda «a consultar», sin precios ni topes publicados; `tienda.novuchat.site` redirige a `/novutienda`.
+- `tienda.novuchat.site`: segundo sitio de Hosting `novuchat-tienda` (config en `redirecciones/tienda/`), se publica a mano, no por el pipeline.
+- `constienda.novuchat.site`: en espera de la revisión de Andres.
+- Pendiente: `zod@3.25.76` (CVE-2023-54404), dependencia de desarrollo, aceptado en el acta `v0.5.9`.
+- El «Capturas reales de la consola» de los próximos pasos ya está hecho.
 
 ---
 
