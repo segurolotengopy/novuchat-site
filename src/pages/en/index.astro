@@ -84,6 +84,73 @@ const capacidades = [
     </div>
   </section>
 
+  <section class="seccion seccion-alterna" id="minicrm">
+    <div class="contenedor">
+      <h2 class="seccion-titulo">
+        miniCRM: every contact, in a Google sheet of your own
+        <span class="tag" style="margin-left: 8px">Included in every plan</span>
+      </h2>
+      <p class="seccion-bajada">
+        The assistant logs every person who writes to you in a Google sheet of
+        your business, with what they asked for and a summary of the conversation.
+        You open it, sort it and add your own columns. It is not a new program to
+        learn: it is a sheet you already know how to use.
+      </p>
+      <div class="rejilla">
+        <article class="card elev-sm">
+          <h3 class="card-title">One row per conversation</h3>
+          <p class="card-body">The assistant creates one row per conversation, not per message, and fills it in while the customer writes: name, phone, what they asked for, preferred day and time, a summary and whether the conversation had to be passed to your team.</p>
+        </article>
+        <article class="card elev-sm">
+          <h3 class="card-title">Your own columns, never overwritten</h3>
+          <p class="card-body">Value, owner, status, next action and your own diagnosis are your team's columns: the assistant never overwrites them. If you correct a name, your correction stays.</p>
+        </article>
+        <article class="card elev-sm">
+          <h3 class="card-title">Up to 5 people with access</h3>
+          <p class="card-body">You share the sheet with up to 5 Gmail accounts of your team. The console has an "Open miniCRM" button.</p>
+        </article>
+        <article class="card elev-sm">
+          <h3 class="card-title">Good to know</h3>
+          <p class="card-body">The sheet updates during the conversation, with some delay, and the assistant does not read what your team writes. If you edit by hand a column the assistant fills, it may be rewritten on the next update.</p>
+        </article>
+      </div>
+      <h3 style="margin-top: var(--space-8)">An example, with fictional businesses</h3>
+      {/* eslint-disable-next-line astro/jsx-a11y/no-noninteractive-tabindex */}
+      <div style="overflow-x: auto" tabindex="0" role="region" aria-label="miniCRM example">
+        <table class="table" style="min-width: 760px">
+          <thead>
+            <tr>
+              <th scope="col">ID</th><th scope="col">Date</th><th scope="col">Name</th><th scope="col">Business</th><th scope="col">Phone</th><th scope="col">Stage</th><th scope="col">What they asked</th><th scope="col">Summary</th><th scope="col">Handover</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>L-0001</td><td>02/12/2026</td><td>Carla M.</td><td>Salón Aurora</td><td>59170000001</td><td>New</td><td>Cut and colour</td><td>Asked for a cut and colour on Saturday afternoon</td><td>No</td></tr>
+            <tr><td>L-0002</td><td>02/12/2026</td><td>Jorge P.</td><td>Parrilla El Fogón</td><td>59170000002</td><td>New</td><td>Family grill platter</td><td>Asked the price of a grill platter for 6</td><td>Yes</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="texto-apagado" style="margin-top: var(--space-4); font-size: 14px">Sample data. The values of each column, such as the stages, are defined by each business.</p>
+      <p class="texto-apagado" style="font-size: 14px">
+        <span class="tag tag-proximamente">Coming soon</span>
+        Configurable currency and lists from the console, giving access to the sheet from the console, and dashboards or reports. They do not exist yet.
+      </p>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <div class="contenedor">
+      <h2 class="seccion-titulo">NovuTienda: for shops that sell products</h2>
+      <p class="seccion-bajada">
+        A sales website on your domain, stock across warehouses, a till with cash
+        count and receipts, all in one panel and connected to your WhatsApp
+        assistant. See everything it includes.
+      </p>
+      <div class="heroe-acciones">
+        <a class="btn btn-primary" href="/en/novutienda">Discover NovuTienda</a>
+      </div>
+    </div>
+  </section>
+
   <section class="seccion">
     <div class="contenedor">
       <h2 class="seccion-titulo">Plans</h2>

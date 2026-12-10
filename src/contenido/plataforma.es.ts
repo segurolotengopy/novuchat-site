@@ -116,9 +116,10 @@ export const receptor: Bloque = {
 
 export const novutienda = {
   titulo: 'NovuTienda',
-  etiqueta: 'Próximamente',
+  etiqueta: 'Para comercios',
   bajada:
-    'Estamos preparando una herramienta para comercios: inventario con varios almacenes, caja, recibos y un sitio de ventas propio, conectados a tu asistente de WhatsApp. Todavía está en pruebas y no se puede contratar. Cuando esté disponible lo anunciaremos aquí.',
+    'Para comercios que venden productos: un sitio de ventas con tu dominio, inventario con varios almacenes, caja con arqueo y recibos no fiscales, en un solo panel y conectado a tu asistente de WhatsApp. Cada tienda la prepara nuestro equipo.',
+  enlace: 'Ver todo lo que incluye NovuTienda',
 };
 
 export const plataformaCierre = {

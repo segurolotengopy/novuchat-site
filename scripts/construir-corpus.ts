@@ -2,7 +2,14 @@ import { precios } from '../src/contenido/precios.es';
 import { preguntas } from '../src/contenido/faq.es';
 import { verticales } from '../src/contenido/verticales.es';
 import { sitio } from '../src/contenido/sitio.es';
-import { aislamiento, tuCuenta, receptor, novutienda } from '../src/contenido/plataforma.es';
+import { aislamiento, tuCuenta, receptor } from '../src/contenido/plataforma.es';
+import {
+  novutiendaIntro,
+  modulosNovutienda,
+  novutiendaAsistente,
+  novutiendaProximamente,
+  novutiendaAlta,
+} from '../src/contenido/novutienda.es';
 import {
   heroe,
   problema,
@@ -10,6 +17,7 @@ import {
   comparativa,
   instalacion48,
   compromiso,
+  miniCrm,
 } from '../src/contenido/inicio.es';
 
 /**
@@ -287,11 +295,26 @@ export function construirCorpus(): Fragmento[] {
       texto: `${b.titulo}. ${b.bajada} ${b.puntos.map((p) => `${p.titulo}: ${p.texto}`).join(' ')}`,
     });
   }
+  // — NovuTienda y miniCRM —
   fragmentos.push({
-    id: 'plataforma-novutienda',
+    id: 'novutienda-resumen',
     titulo: 'NovuTienda',
-    url: '/plataforma',
-    texto: `${novutienda.titulo} (${novutienda.etiqueta}). ${novutienda.bajada}`,
+    url: '/novutienda',
+    texto: `${novutiendaIntro.titulo}. ${novutiendaIntro.bajada} ${novutiendaIntro.aclaracion} ${novutiendaAlta.titulo}. ${novutiendaAlta.bajada} ${novutiendaAsistente.titulo} (${novutiendaAsistente.etiqueta}). ${novutiendaAsistente.bajada} ${novutiendaProximamente.titulo} (${novutiendaProximamente.etiqueta}): ${novutiendaProximamente.puntos.join(' ')}`,
+  });
+  for (const m of modulosNovutienda) {
+    fragmentos.push({
+      id: `novutienda-${ranurar(m.titulo)}`,
+      titulo: `NovuTienda: ${m.titulo}`,
+      url: '/novutienda',
+      texto: `${m.titulo}. ${m.bajada} ${m.puntos.join(' ')}`,
+    });
+  }
+  fragmentos.push({
+    id: 'minicrm',
+    titulo: 'miniCRM',
+    url: '/',
+    texto: `${miniCrm.titulo} (${miniCrm.etiqueta}). ${miniCrm.bajada} ${miniCrm.puntos.map((p) => `${p.titulo}: ${p.texto}`).join(' ')} Próximamente: ${miniCrm.proximamente.texto}`,
   });
 
   return fragmentos;

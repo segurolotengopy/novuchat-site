@@ -13,6 +13,8 @@ import {
   compromiso,
   ejemplosDeUso,
   cierre,
+  miniCrm,
+  novutiendaPortada,
 } from '../contenido/inicio.es';
 import { conversacionDemostracion } from '../contenido/verticales.es';
 import { precios } from '../contenido/precios.es';
@@ -208,6 +210,55 @@ import { urlConsola } from '../lib/consola';
         <a class="btn btn-ghost" href={urlConsola} rel="noopener">
           Ya soy cliente: ingresar
         </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── miniCRM ───────────────────────────────────────────────────────── -->
+  <section class="seccion seccion-alterna" id="minicrm">
+    <div class="contenedor">
+      <h2 class="seccion-titulo">
+        {miniCrm.titulo}
+        <span class="tag" style="margin-left: 8px">{miniCrm.etiqueta}</span>
+      </h2>
+      <p class="seccion-bajada">{miniCrm.bajada}</p>
+      <div class="rejilla">
+        {
+          miniCrm.puntos.map((p) => (
+            <article class="card elev-sm">
+              <h3 class="card-title">{p.titulo}</h3>
+              <p class="card-body">{p.texto}</p>
+            </article>
+          ))
+        }
+      </div>
+      <h3 style="margin-top: var(--space-8)">{miniCrm.ejemploTitulo}</h3>
+      {/* eslint-disable-next-line astro/jsx-a11y/no-noninteractive-tabindex */}
+      <div style="overflow-x: auto" tabindex="0" role="region" aria-label={miniCrm.ejemploTitulo}>
+        <table class="table" style="min-width: 760px">
+          <thead>
+            <tr>{miniCrm.ejemploColumnas.map((c) => <th scope="col">{c}</th>)}</tr>
+          </thead>
+          <tbody>
+            {miniCrm.ejemploFilas.map((f) => <tr>{f.map((c) => <td>{c}</td>)}</tr>)}
+          </tbody>
+        </table>
+      </div>
+      <p class="texto-apagado" style="margin-top: var(--space-4); font-size: 14px">{miniCrm.ejemploNota}</p>
+      <p class="texto-apagado" style="font-size: 14px">
+        <span class="tag tag-proximamente">{miniCrm.proximamente.etiqueta}</span>
+        {miniCrm.proximamente.texto}
+      </p>
+    </div>
+  </section>
+
+  <!-- ── NovuTienda ────────────────────────────────────────────────────── -->
+  <section class="seccion">
+    <div class="contenedor">
+      <h2 class="seccion-titulo">{novutiendaPortada.titulo}</h2>
+      <p class="seccion-bajada">{novutiendaPortada.bajada}</p>
+      <div class="heroe-acciones">
+        <a class="btn btn-primary" href="/novutienda">{novutiendaPortada.cta}</a>
       </div>
     </div>
   </section>
