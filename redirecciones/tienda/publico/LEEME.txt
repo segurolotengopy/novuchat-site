@@ -1,0 +1,4 @@
+Sitio de Hosting que solo redirige tienda.novuchat.site a https://novuchat.site/novutienda.
+Se publica a mano, con OK de Andres:
+firebase deploy --only hosting --config redirecciones/tienda/firebase.json --project novuchat-site
+Para deshacer: quitar el dominio y `firebase hosting:sites:delete novuchat-tienda`.
