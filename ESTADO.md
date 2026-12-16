@@ -3,12 +3,13 @@
 > Bitácora viva del proyecto. Se actualiza al cerrar cada sesión de trabajo.
 > **Nunca** contiene secretos: claves, tokens ni valores de `.env`.
 
-Última actualización: **2026-12-10** (`v0.5.9` publicada)
+Última actualización: **2026-12-10** (`v0.5.10` publicada)
 
 ## 0. Novedades desde `v0.5.5` (lo de abajo es anterior y puede estar superado)
 
 - `v0.5.6` a `v0.5.8`: página `/plataforma` y capturas reales en `/consola` (actas en `docs/produccion/`).
 - `v0.5.9`: `/novutienda` y `/en/novutienda`, sección miniCRM y NovuTienda en la portada, índice del asistente con 59 fragmentos.
+- `v0.5.10` (2026-12-16): textos del asistente en positivo; excepción: «comprobante no fiscal». El título grande de la portada sigue con «nunca duerme».
 - Decisiones de Andres: miniCRM incluido en todos los planes; NovuTienda «a consultar», sin precios ni topes publicados; `tienda.novuchat.site` redirige a `/novutienda`.
 - `tienda.novuchat.site`: segundo sitio de Hosting `novuchat-tienda` (config en `redirecciones/tienda/`), se publica a mano, no por el pipeline.
 - `constienda.novuchat.site`: en espera de la revisión de Andres.
