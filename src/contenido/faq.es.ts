@@ -73,7 +73,7 @@ export const preguntas: Pregunta[] = [
     pregunta: '¿Puedo mandar mensajes de seguimiento a mis clientes después de varios días?',
     get respuesta() {
       const seg = precios.bolsaSeguimiento;
-      return `${seg.proximamente ? `Todavía no. ${seg.avisoProximamente} ` : ''}Los mensajes de seguimiento se compran con una bolsa de ${seg.mensajes} mensajes por USD ${seg.precioUsd}. ${seg.descripcion} ${seg.reglas.join(' ')}`;
+      return `${seg.proximamente ? `Será posible próximamente. ${seg.avisoProximamente} ` : ''}Los mensajes de seguimiento se compran con una bolsa de ${seg.mensajes} mensajes por USD ${seg.precioUsd}. ${seg.descripcion} ${seg.reglas.join(' ')}`;
     },
   },
   {
@@ -109,7 +109,7 @@ export const preguntas: Pregunta[] = [
   {
     pregunta: '¿En qué moneda pago?',
     respuesta:
-      'Los precios están en dólares y el cobro se hace en bolivianos, al Tipo de Cambio Oficial del Banco Central de Bolivia. Tomamos el del primer día hábil de cada mes y lo mantenemos todo ese mes, así que sabes exactamente cuánto vas a pagar antes de hacerlo, y puedes verificarlo en la página del Banco Central. Lo que pagas a Meta por la mensajería no pasa por nosotros: lo cobra Meta en tu cuenta, según su tarifa vigente.',
+      'Los precios están en dólares y el cobro se hace en bolivianos, al Tipo de Cambio Oficial del Banco Central de Bolivia. Tomamos el del primer día hábil de cada mes y lo mantenemos todo ese mes, así que sabes exactamente cuánto vas a pagar antes de hacerlo, y puedes verificarlo en la página del Banco Central. Lo que pagas a Meta por la mensajería va directo a Meta: lo cobra en tu cuenta, según su tarifa vigente.',
   },
   {
     pregunta: '¿Cuándo se paga?',
