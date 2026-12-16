@@ -10,7 +10,7 @@ import type { Sitio } from './tipos';
  */
 export const sitio: Sitio = {
   nombre: 'NovuChat',
-  lema: 'El primer empleado de tu negocio que nunca duerme.',
+  lema: 'El primer empleado de tu negocio que trabaja las 24 horas.',
 
   contacto: {
     correo: 'novuchat@novuchat.site',

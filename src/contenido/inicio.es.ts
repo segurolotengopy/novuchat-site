@@ -38,9 +38,9 @@ export const conversacionHeroe: Turno[] = [
  * prototipo, que no tenía fuente (decisión del 2026-09-02).
  */
 export const problema = {
-  titulo: 'El 23 % de las empresas nunca responde',
+  titulo: 'El 23 % de las empresas deja a sus clientes sin respuesta',
   bajada:
-    'Y responder dentro de la primera hora hace siete veces más probable que la conversación termine en venta. No se pierde por precio: se pierde porque nadie contestó a tiempo. Un chatbot de botones tampoco lo arregla, porque se rompe apenas el cliente escribe distinto o cambia de opinión.',
+    'Y responder dentro de la primera hora hace siete veces más probable que la conversación termine en venta. Se pierde porque nadie contestó a tiempo. Un chatbot de botones se rompe apenas el cliente escribe distinto o cambia de opinión.',
   fuente: {
     texto:
       'Harvard Business Review, «The Short Life of Online Sales Leads» (2011), auditoría de 2.241 empresas.',
@@ -55,12 +55,12 @@ export const problema = {
     {
       titulo: 'Citas olvidadas',
       texto:
-        'En salones y consultorios, la gente olvida su turno y ese hueco ya no se recupera.',
+        'En salones y consultorios, la gente olvida su turno y ese hueco queda vacío.',
     },
     {
-      titulo: 'Clientes que no vuelven',
+      titulo: 'Clientes que se alejan',
       texto:
-        'Nada les recuerda que existes. La primera compra fue buena y no hubo una segunda.',
+        'Sin un recordatorio tuyo, te olvidan. La primera compra fue buena y quedó sola.',
     },
     {
       titulo: 'Equipo desgastado',
@@ -100,7 +100,7 @@ export const capacidades = [
   {
     titulo: 'Deriva a una persona',
     texto:
-      'Cuando no está seguro, o cuando el cliente lo pide, pasa la conversación a tu equipo. No improvisa.',
+      'Cuando no está seguro, o cuando el cliente lo pide, pasa la conversación a tu equipo. Responde solo con la información que cargaste.',
   },
   {
     titulo: 'Consola para el dueño',
@@ -111,14 +111,14 @@ export const capacidades = [
 
 /** IA de verdad contra árboles de botones. */
 export const comparativa = {
-  titulo: 'IA de verdad, no un árbol de botones',
+  titulo: 'IA de verdad, más allá de un árbol de botones',
   columnas: [
     {
       titulo: 'Chatbot de botones',
       puntos: [
         'Se rompe si el cliente escribe distinto de lo previsto',
-        'Obliga a elegir de un menú, aunque nada encaje',
-        'No entiende «cámbiame a las seis» ni «cuánto sale con el envío»',
+        'Obliga a elegir de un menú aunque lo que el cliente necesita quede fuera de las opciones',
+        'Se limita a frases previstas: «cámbiame a las seis» o «cuánto sale con el envío» quedan en el menú',
         'El cliente termina pidiendo hablar con una persona',
       ],
     },
@@ -138,7 +138,7 @@ export const comparativa = {
 export const instalacion48 = {
   titulo: 'Lo instalamos en 48 horas desde que tu cuenta está lista',
   bajada:
-    'Las 48 horas corren desde que tengas tu cuenta de WhatsApp Business lista y nos entregues tu información. Tú no programas nada: conectamos tu número al canal oficial de WhatsApp Business de Meta; la cuenta queda a tu nombre.',
+    'Las 48 horas corren desde que tengas tu cuenta de WhatsApp Business lista y nos entregues tu información. Nosotros nos encargamos de toda la programación: conectamos tu número al canal oficial de WhatsApp Business de Meta; la cuenta queda a tu nombre.',
   pasos: [
     {
       titulo: 'Análisis',

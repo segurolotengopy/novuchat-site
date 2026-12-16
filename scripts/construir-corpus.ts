@@ -125,17 +125,17 @@ export function construirCorpus(): Fragmento[] {
         `El plan ${plan.nombre} cuesta ${usd(plan.precioUsd)} al mes, en modalidad prepago ` +
         `(cada mes se paga por adelantado), e incluye hasta ` +
         `${plan.conversaciones.toLocaleString('es-BO')} conversaciones mensuales. ` +
-        `Funciona con la propia cuenta de WhatsApp Business del negocio: la mensajería de WhatsApp no la cobra NovuChat, ` +
-        `el negocio la paga directamente a Meta. ${plan.resumen} ` +
+        `Funciona con la propia cuenta de WhatsApp Business del negocio: el negocio paga la mensajería de WhatsApp ` +
+        `directamente a Meta. ${plan.resumen} ` +
         `Incluye siempre: ${plan.incluye
-          .map((c) => (c.proximamente ? `${c.texto} (todavía no está disponible, es una función próxima)` : c.texto))
+          .map((c) => (c.proximamente ? `${c.texto} (es una función próxima)` : c.texto))
           .join('; ')}. ` +
         // El «o bien» tiene que estar EN el fragmento: si el asistente lista los
         // dos caminos seguidos, el cliente entiende que trae los dos, que es
         // exactamente el malentendido que la oferta nueva viene a evitar.
         // Cifras, no palabras: el verificador descarta un «2» del modelo si la
         // fuente solo dice «dos» (hallazgo 56; falló el 2026-09-15 con «2 caminos»).
-        `Además el negocio ELIGE 1 SOLO de estos 2 caminos, no los 2: ` +
+        `Además el negocio ELIGE 1 SOLO de estos 2 caminos: ` +
         plan.caminos.map((c) => `${c.titulo} — ${c.texto}`).join(' O BIEN ') +
         ` Si un negocio necesita los 2 caminos, contrata un plan para cada uno, ` +
         `cada uno en su propio número de WhatsApp.`,
@@ -169,7 +169,7 @@ export function construirCorpus(): Fragmento[] {
     id: 'que-necesitamos',
     titulo: precios.queNecesitamos.titulo,
     url: '/como-funciona',
-    texto: `${precios.queNecesitamos.titulo} para empezar: ${precios.queNecesitamos.items.join('; ')}. Tú no programas nada.`,
+    texto: `${precios.queNecesitamos.titulo} para empezar: ${precios.queNecesitamos.items.join('; ')}. Nosotros nos encargamos de toda la programación.`,
   });
 
   // Una sola bolsa: «La bolsa disponible es…»; varias: «Las bolsas disponibles son: …».
@@ -275,7 +275,8 @@ export function construirCorpus(): Fragmento[] {
   // — Preguntas frecuentes, una por pregunta —
   for (const p of preguntas) {
     fragmentos.push({
-      id: `faq-${ranurar(p.pregunta)}`,
+      // El id es clave para la calibración y la captación: no cambia al reescribir la pregunta.
+      id: p.pregunta === '¿Qué pasa si me atraso un mes en el pago?' ? 'faq-que-pasa-si-no-pago' : `faq-${ranurar(p.pregunta)}`,
       titulo: p.pregunta,
       url: '/preguntas-frecuentes',
       texto: `Pregunta: ${p.pregunta} Respuesta: ${p.respuesta}`,
