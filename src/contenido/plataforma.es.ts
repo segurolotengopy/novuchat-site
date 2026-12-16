@@ -33,22 +33,22 @@ export const aislamiento: Bloque = {
     {
       titulo: 'Cada persona entra con su rol',
       texto:
-        'El dueño y el operador de tu negocio entran con su cuenta y ven solo lo que su rol permite. Un usuario de otro negocio no puede abrir tus datos.',
+        'El dueño y el operador de tu negocio entran con su cuenta y ven solo lo que su rol permite. Tus datos los abren solo los usuarios de tu negocio.',
     },
     {
-      titulo: 'Tus clientes nunca se mezclan',
+      titulo: 'Cada cliente, por separado',
       texto:
-        'El asistente guarda la conversación de cada cliente por separado, por su número de teléfono. Lo que habla un cliente nunca aparece en la conversación de otro.',
+        'El asistente guarda la conversación de cada cliente por separado, por su número de teléfono. Lo que habla un cliente queda solo en su conversación.',
     },
     {
       titulo: 'Tu asistente corre a tu medida',
       texto:
-        'Cada negocio tiene su propio asistente, con sus horarios, servicios y tono. Un cambio que hacemos para otro negocio no puede afectar al tuyo.',
+        'Cada negocio tiene su propio asistente, con sus horarios, servicios y tono. Los cambios que hacemos para otro negocio quedan en ese negocio.',
     },
     {
       titulo: 'Los límites los controla el sistema',
       texto:
-        'Las conversaciones, productos y agendas de tu plan se cuentan y se hacen cumplir en el servidor, no solo en la pantalla.',
+        'Las conversaciones, productos y agendas de tu plan se cuentan y se hacen cumplir en el servidor, además de la pantalla.',
     },
   ],
 };
@@ -76,12 +76,12 @@ export const tuCuenta: Bloque = {
     {
       titulo: 'Los mensajes son tuyos',
       texto:
-        'Los mensajes y las conversaciones son de tu negocio, no de NovuChat. Hoy varios negocios ya atienden así; el alta se hace con nuestra ayuda, no de forma automática.',
+        'Los mensajes y las conversaciones son de tu negocio. Hoy varios negocios ya atienden así; el alta se hace con nuestra ayuda, paso a paso.',
     },
     {
       titulo: 'Un detalle a tener en cuenta',
       texto:
-        'Mientras un número está conectado al asistente, ya no se puede responder con él desde la aplicación del celular. Por eso, si atiendes desde la aplicación, te recomendamos un número nuevo.',
+        'Mientras un número está conectado al asistente, se atiende desde el asistente y la consola, en lugar de la aplicación del celular. Por eso, si atiendes desde la aplicación, te recomendamos un número nuevo.',
     },
   ],
 };
@@ -94,7 +94,7 @@ export const receptor: Bloque = {
     {
       titulo: 'Recibe',
       texto:
-        'Toma cada mensaje que le llega a tu número por el canal oficial de WhatsApp Business de Meta. Es el único canal que usamos: nada de aplicaciones no oficiales.',
+        'Toma cada mensaje que le llega a tu número por el canal oficial de WhatsApp Business de Meta. Es el único canal que usamos, el oficial.',
     },
     {
       titulo: 'Comprueba',

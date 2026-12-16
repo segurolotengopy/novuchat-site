@@ -312,7 +312,7 @@ describe('corpus derivado del sitio', () => {
     // Misma advertencia que las prestaciones próximas de los planes (prohibición 8).
     expect(f!.texto).toContain('es una función próxima');
     expect(f!.texto).toContain('48 horas');
-    expect(f!.texto).toContain('NovuChat no lo cobra aparte');
+    expect(f!.texto).toContain('sin cargo adicional de NovuChat');
     expect(f!.texto, 'la regla no aclara que Meta puede cobrarlo').toContain('Meta puede cobrarlo en tu cuenta');
     expect(f!.texto).toContain('plantilla de marketing');
     // La frase de Meta no lleva cifras: solo se dice que Meta cobra aparte.

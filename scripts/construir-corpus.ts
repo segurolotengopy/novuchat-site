@@ -109,7 +109,7 @@ export function construirCorpus(): Fragmento[] {
         .join(', ') +
       `. El más económico es ${precios.planes[0]!.nombre}, desde ${usd(precios.planes[0]!.precioUsd)} al mes. ` +
       `Aparte se paga una única instalación de ${usd(precios.instalacion.estandar)}. ` +
-      `El precio incluye el consumo de la inteligencia artificial. La mensajería de WhatsApp no está incluida: ` +
+      `El precio incluye el consumo de la inteligencia artificial. La mensajería de WhatsApp va aparte: ` +
       `el negocio la paga directamente a Meta, en su propia cuenta, y depende de su volumen. ` +
       `El cobro se hace en bolivianos, al Tipo de Cambio Oficial del Banco Central de Bolivia ` +
       `del primer día hábil de cada mes, que se mantiene durante todo ese mes. Estos son los planes habituales.`,
@@ -208,14 +208,14 @@ export function construirCorpus(): Fragmento[] {
     titulo: ex.titulo,
     url: '/precios',
     texto:
-      `OPCIÓN EXCEPCIONAL, que no es la oferta habitual y se consulta caso por caso. ${ex.paraQuien} ` +
+      `OPCIÓN EXCEPCIONAL, distinta de la oferta habitual: se consulta caso por caso. ${ex.paraQuien} ` +
       `Tiene los mismos precios que los planes habituales, con menos conversaciones: ` +
       precios.planes
         .map((p) => `${p.nombre} a ${usd(p.precioUsd)} al mes con hasta ${ex.conversaciones[p.id].toLocaleString('es-BO')} conversaciones`)
         .join(', ') +
       '. ' +
       `${ex.diferencias.join('. ')}. La instalación cuesta ${usd(ex.instalacionUsd)}, pago único por adelantado. ` +
-      `En esta opción la bolsa adicional es de ${ex.bolsa.conversaciones} conversaciones por ${usd(ex.bolsa.precioUsd)} y no vence. ${ex.nota}`,
+      `En esta opción la bolsa adicional es de ${ex.bolsa.conversaciones} conversaciones por ${usd(ex.bolsa.precioUsd)} y dura sin vencimiento. ${ex.nota}`,
   });
 
   // — Cómo se cuenta —

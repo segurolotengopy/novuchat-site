@@ -227,17 +227,17 @@ export const miniCrm = {
   titulo: 'miniCRM: cada contacto, en una hoja de Google tuya',
   etiqueta: 'Incluido en todos los planes',
   bajada:
-    'El asistente anota a cada persona que te escribe en una hoja de Google de tu negocio, con lo que pidió y un resumen de la conversación. Tú la abres, la ordenas y le agregas tus propias columnas. No es un programa nuevo que aprender: es una hoja que ya sabes usar.',
+    'El asistente anota a cada persona que te escribe en una hoja de Google de tu negocio, con lo que pidió y un resumen de la conversación. Tú la abres, la ordenas y le agregas tus propias columnas. Es una hoja de cálculo que ya sabes usar.',
   puntos: [
     {
       titulo: 'Una fila por conversación',
       texto:
-        'El asistente crea una fila por conversación, no por mensaje, y la va completando mientras el cliente escribe: nombre, teléfono, qué pidió, día y horario que prefiere, un resumen y si hizo falta pasar la conversación a tu equipo.',
+        'El asistente crea una fila por conversación (todos sus mensajes juntos), y la va completando mientras el cliente escribe: nombre, teléfono, qué pidió, día y horario que prefiere, un resumen y si hizo falta pasar la conversación a tu equipo.',
     },
     {
-      titulo: 'Columnas tuyas, que nunca pisa',
+      titulo: 'Columnas tuyas, que respeta',
       texto:
-        'Valor, responsable, estado, próxima acción y tu propio diagnóstico son columnas de tu equipo: el asistente nunca las sobrescribe. Si corriges un nombre, queda tu corrección.',
+        'Valor, responsable, estado, próxima acción y tu propio diagnóstico son columnas de tu equipo: el asistente las deja como las escribiste. Si corriges un nombre, queda tu corrección.',
     },
     {
       titulo: 'Hasta 5 personas con acceso',
@@ -247,7 +247,7 @@ export const miniCrm = {
     {
       titulo: 'Lo que conviene saber',
       texto:
-        'La hoja se actualiza durante la conversación, con algo de demora, y el asistente no lee lo que escribe tu equipo. Si editas a mano una columna que llena el asistente, puede reescribirse en la siguiente actualización.',
+        'La hoja se actualiza durante la conversación, con algo de demora, y lo que escribe tu equipo queda fuera de lo que lee el asistente. Si editas a mano una columna que llena el asistente, puede reescribirse en la siguiente actualización.',
     },
   ],
   ejemploTitulo: 'Un ejemplo, con negocios ficticios',
@@ -261,7 +261,7 @@ export const miniCrm = {
   proximamente: {
     etiqueta: 'Próximamente',
     texto:
-      'Moneda y listas configurables desde la consola, dar acceso a la hoja desde la consola y tableros o reportes. Todavía no existen.',
+      'Moneda y listas configurables desde la consola, dar acceso a la hoja desde la consola y tableros o reportes. Son funciones próximas.',
   },
 };
 

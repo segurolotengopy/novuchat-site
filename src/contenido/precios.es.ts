@@ -39,7 +39,7 @@ const bolsaSeguimiento: BolsaSeguimiento = {
   descripcion:
     'Sirve para los mensajes que tu negocio envía más de 48 horas después del último mensaje de su cliente, por ejemplo un seguimiento a la semana. Esos mensajes se compran con esta bolsa, solo con tu propia cuenta de WhatsApp Business. Además, Meta cobra cada uno de esos mensajes como plantilla de marketing en tu cuenta.',
   reglas: [
-    'Un seguimiento enviado dentro de las 48 horas va dentro de la conversación del cliente y NovuChat no lo cobra aparte, aunque el cliente responda. Meta puede cobrarlo en tu cuenta.',
+    'Un seguimiento enviado dentro de las 48 horas va dentro de la conversación del cliente y va sin cargo adicional de NovuChat, aunque el cliente responda. Meta puede cobrarlo en tu cuenta.',
     'Los mensajes de seguimiento fuera de las 48 horas van aparte de los planes.',
     'Los recordatorios de una cita agendada, hasta 2 por cita, quedan fuera de la cuenta de mensajes de seguimiento; Meta puede cobrarlos en tu cuenta.',
     'Cualquier otro mensaje que tu negocio inicie más de 48 horas después del último mensaje de su cliente sí cuenta como seguimiento.',
@@ -176,7 +176,7 @@ export const precios: Precios = {
       },
       {
         aQuien: 'A Meta, según lo que uses',
-        que: `La mensajería de WhatsApp. La pagas directamente a Meta, con tu tarjeta y en tu propia cuenta: NovuChat no la cobra. ${mensajeriaMeta}`,
+        que: `La mensajería de WhatsApp. La pagas directamente a Meta, con tu tarjeta y en tu propia cuenta. ${mensajeriaMeta}`,
       },
       {
         aQuien: 'A NovuChat, solo si la apruebas',
@@ -213,10 +213,10 @@ export const precios: Precios = {
   excepcional: {
     titulo: 'Opción excepcional: con la mensajería de Meta incluida',
     paraQuien:
-      'Para el negocio que no tiene ni quiere gestionar una cuenta de Meta. En esta modalidad las conversaciones de WhatsApp van incluidas en el precio y el número nuevo lo conseguimos nosotros. No es la oferta habitual: se ofrece caso por caso.',
+      'Para el negocio que prefiere que NovuChat se ocupe de la cuenta de Meta. En esta modalidad las conversaciones de WhatsApp van incluidas en el precio y el número nuevo lo conseguimos nosotros. Es una alternativa a la oferta habitual: se ofrece caso por caso.',
     conversaciones: { impulso: 100, crecimiento: 220, pro: 500 },
     diferencias: [
-      'Las conversaciones de WhatsApp con tus clientes van incluidas en el precio: no las pagas a Meta',
+      'Las conversaciones de WhatsApp con tus clientes van incluidas en el precio: el pago a Meta corre por nuestra cuenta',
       'El número nuevo lo conseguimos nosotros y va incluido en la instalación',
       'La instalación incluye la verificación del número ante Meta',
     ],
