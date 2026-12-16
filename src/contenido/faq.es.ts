@@ -12,12 +12,12 @@ export const preguntas: Pregunta[] = [
   {
     pregunta: '¿Necesito un número nuevo de WhatsApp?',
     respuesta:
-      'No es obligatorio. El asistente atiende en un número a tu nombre, registrado en tu propia cuenta de WhatsApp Business: puede ser el que ya tienes o uno nuevo que consigas para el asistente. Al conectar tu número con el asistente, ese número pasa al canal oficial de WhatsApp Business y deja de funcionar en la aplicación del celular. Por eso recomendamos un número nuevo y dedicado al asistente.',
+      'Puedes usar el que ya tienes. El asistente atiende en un número a tu nombre, registrado en tu propia cuenta de WhatsApp Business: puede ser el que ya tienes o uno nuevo que consigas para el asistente. Al conectar tu número con el asistente, ese número pasa al canal oficial de WhatsApp Business y se atiende desde el asistente y la consola, en lugar de la aplicación del celular. Por eso recomendamos un número nuevo y dedicado al asistente.',
   },
   {
     pregunta: '¿Los costos de WhatsApp y de la inteligencia artificial son aparte?',
     respuesta:
-      `La inteligencia artificial sí está incluida en tu plan. La mensajería de WhatsApp no: la pagas directamente a Meta, con tu tarjeta y en tu propia cuenta, y NovuChat no la cobra. ${precios.mensajeriaMeta} A nosotros nos pagas la mensualidad del plan, la instalación y, solo si las apruebas, las bolsas de conversaciones.`,
+      `La inteligencia artificial está incluida en tu plan. La mensajería de WhatsApp es aparte: la pagas directamente a Meta, con tu tarjeta y en tu propia cuenta. ${precios.mensajeriaMeta} A nosotros nos pagas la mensualidad del plan, la instalación y, solo si las apruebas, las bolsas de conversaciones.`,
   },
   {
     pregunta: '¿Qué pasa si el cliente manda un audio o una foto?',
@@ -42,7 +42,7 @@ export const preguntas: Pregunta[] = [
   {
     pregunta: '¿Puedo usar mi número actual?',
     respuesta:
-      'Sí, siempre que esté a tu nombre y lo registres en tu cuenta de WhatsApp Business. Ten en cuenta que, al conectarlo con el asistente, ese número pasa al canal oficial de WhatsApp Business y deja de funcionar en la aplicación del celular. Por eso recomendamos un número nuevo y dedicado al asistente, y dejar el de siempre en tu celular. Lo revisamos contigo antes de conectar.',
+      'Sí, siempre que esté a tu nombre y lo registres en tu cuenta de WhatsApp Business. Ten en cuenta que, al conectarlo con el asistente, ese número pasa al canal oficial de WhatsApp Business y se atiende desde el asistente y la consola, en lugar de la aplicación del celular. Por eso recomendamos un número nuevo y dedicado al asistente, y dejar el de siempre en tu celular. Lo revisamos contigo antes de conectar.',
   },
   {
     pregunta: '¿Cuánto cuesta la instalación?',
@@ -52,12 +52,12 @@ export const preguntas: Pregunta[] = [
   {
     pregunta: '¿Cuánto tarda la instalación?',
     respuesta:
-      '48 horas desde que tengas tu cuenta de WhatsApp Business lista y nos entregues tu información: servicios o productos con precios, horarios y tu calendario. La cuenta y la verificación de tu negocio ante Meta se hacen en tu cuenta de Meta, así que ese tiempo no depende de nosotros; te acompañamos en el trámite.',
+      '48 horas desde que tengas tu cuenta de WhatsApp Business lista y nos entregues tu información: servicios o productos con precios, horarios y tu calendario. La cuenta y la verificación de tu negocio ante Meta se hacen en tu cuenta de Meta, así que ese tiempo lo define Meta; te acompañamos en el trámite.',
   },
   {
-    pregunta: '¿Qué pasa si no pago un mes?',
+    pregunta: '¿Qué pasa si me atraso un mes en el pago?',
     respuesta:
-      'Si no pagas la mensualidad, se suspende el asistente, pero conservas tus datos y el acceso a la consola en modo lectura. A tus clientes les llega un mensaje neutro: nunca se enteran de que hubo un problema de pago. Lo que pagas a Meta va por separado: si ese pago falla, se resuelve en tu cuenta de Meta, y lo que Meta decida sobre tus mensajes no depende de nosotros.',
+      'Si te atrasas con la mensualidad, se suspende el asistente, pero conservas tus datos y el acceso a la consola en modo lectura. A tus clientes les llega un mensaje neutro que habla solo de la disponibilidad del negocio por este medio. Lo que pagas a Meta va por separado: si ese pago falla, se resuelve en tu cuenta de Meta, y sobre tus mensajes decide Meta.',
   },
   {
     pregunta: '¿Qué es una bolsa de conversaciones?',
@@ -66,7 +66,7 @@ export const preguntas: Pregunta[] = [
     // una prueba puede simularlo en `false` sin reescribir el archivo.
     get respuesta() {
       const seg = precios.bolsaSeguimiento;
-      return `Es un paquete de conversaciones adicionales para cuando superas las de tu plan: ${precios.bolsasResumen}. Las bolsas no vencen. Te avisamos al llegar al 80 % de tu plan para que decidas si te conviene una bolsa o subir de nivel, y nunca se cobra una bolsa sin que la apruebes. La mensajería de esas conversaciones la sigues pagando directamente a Meta. ${seg.proximamente ? 'Próximamente habrá también' : 'Hay también'} una bolsa de mensajes de seguimiento: ${seg.mensajes} mensajes por USD ${seg.precioUsd}.`;
+      return `Es un paquete de conversaciones adicionales para cuando superas las de tu plan: ${precios.bolsasResumen}. Las bolsas duran sin vencimiento. Te avisamos al llegar al 80 % de tu plan para que decidas si te conviene una bolsa o subir de nivel, y cada bolsa se cobra solo cuando la apruebas. La mensajería de esas conversaciones la sigues pagando directamente a Meta. ${seg.proximamente ? 'Próximamente habrá también' : 'Hay también'} una bolsa de mensajes de seguimiento: ${seg.mensajes} mensajes por USD ${seg.precioUsd}.`;
     },
   },
   {
@@ -84,7 +84,7 @@ export const preguntas: Pregunta[] = [
   {
     pregunta: '¿Ustedes pueden leer las conversaciones de mis clientes?',
     respuesta:
-      'No, salvo que tú lo autorices. Ser dueños de NovuChat no nos da acceso: para entrar a dar soporte hace falta que un administrador de tu negocio abra un permiso, que dura entre una y veinticuatro horas, queda registrado y caduca solo. No podemos dárnoslo nosotros mismos. Las reglas que lo garantizan se prueban con más de doscientos casos automáticos en cada cambio.',
+      'Solo con tu autorización. El acceso a las conversaciones de tus clientes lo abre un administrador de tu negocio: un permiso que dura entre una y veinticuatro horas, queda registrado y caduca solo. Ser dueños de NovuChat mantiene la misma regla: la decisión es tuya. Las reglas que lo garantizan se prueban con más de doscientos casos automáticos en cada cambio.',
   },
   {
     pregunta: '¿Puedo cambiar de plan?',
@@ -99,7 +99,7 @@ export const preguntas: Pregunta[] = [
   {
     pregunta: '¿Puedo tener citas y ventas a la vez?',
     respuesta:
-      'Sí. Cada camino vive en su propio número de WhatsApp, así que se contrata un plan para cada uno, y cada plan se paga completo, al mismo precio, cada número en tu cuenta de WhatsApp Business, y los 2 se administran desde la misma consola. Escríbenos y lo armamos contigo: no hace falta que elijas hoy y te arrepientas después, se puede sumar el segundo cuando quieras.',
+      'Sí. Cada camino vive en su propio número de WhatsApp, así que se contrata un plan para cada uno, y cada plan se paga completo, al mismo precio, cada número en tu cuenta de WhatsApp Business, y los 2 se administran desde la misma consola. Escríbenos y lo armamos contigo: puedes empezar con el que prefieras y sumar el segundo cuando quieras.',
   },
   {
     pregunta: '¿Por qué tengo que elegir entre citas y ventas?',
@@ -114,7 +114,7 @@ export const preguntas: Pregunta[] = [
   {
     pregunta: '¿Cuándo se paga?',
     respuesta:
-      'Todo es prepago. Cada mes del plan se paga por adelantado, y la instalación es un pago único que también se hace por adelantado, al inicio del servicio. No hay contratos largos ni permanencia. La mensajería de WhatsApp la cobra Meta en tu cuenta, aparte.',
+      'Todo es prepago. Cada mes del plan se paga por adelantado, y la instalación es un pago único que también se hace por adelantado, al inicio del servicio. Es mes a mes, con libertad de salida al terminar cada mes pagado. La mensajería de WhatsApp la cobra Meta en tu cuenta, aparte.',
   },
   {
     pregunta: '¿Qué pasa si una conversación se hace muy larga?',
@@ -124,7 +124,7 @@ export const preguntas: Pregunta[] = [
   {
     pregunta: '¿Qué necesitan de mí para empezar?',
     respuesta:
-      'Tu cuenta de WhatsApp Business en Meta, a nombre de tu negocio, con el número que va a usar el asistente y una tarjeta registrada para pagar la mensajería; la lista de servicios o productos con precios; tus horarios y quién atiende cada servicio; tu calendario de Google y el tono con el que quieres que hable el asistente. Tú no programas nada.',
+      'Tu cuenta de WhatsApp Business en Meta, a nombre de tu negocio, con el número que va a usar el asistente y una tarjeta registrada para pagar la mensajería; la lista de servicios o productos con precios; tus horarios y quién atiende cada servicio; tu calendario de Google y el tono con el que quieres que hable el asistente. Nosotros nos encargamos de toda la programación.',
   },
 ];
 
