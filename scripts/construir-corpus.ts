@@ -275,7 +275,8 @@ export function construirCorpus(): Fragmento[] {
   // — Preguntas frecuentes, una por pregunta —
   for (const p of preguntas) {
     fragmentos.push({
-      id: `faq-${ranurar(p.pregunta)}`,
+      // El id es clave para la calibración y la captación: no cambia al reescribir la pregunta.
+      id: p.pregunta === '¿Qué pasa si me atraso un mes en el pago?' ? 'faq-que-pasa-si-no-pago' : `faq-${ranurar(p.pregunta)}`,
       titulo: p.pregunta,
       url: '/preguntas-frecuentes',
       texto: `Pregunta: ${p.pregunta} Respuesta: ${p.respuesta}`,
