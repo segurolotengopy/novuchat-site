@@ -1,0 +1,7 @@
+{
+  "hosting": {
+    "site": "novuchat-tienda",
+    "public": "publico",
+    "redirects": [{ "source": "**", "destination": "https://novuchat.site/novutienda", "type": 301 }]
+  }
+}

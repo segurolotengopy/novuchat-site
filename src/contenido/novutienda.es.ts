@@ -33,7 +33,7 @@ export const modulosNovutienda: readonly ModuloNovutienda[] = [
     puntos: [
       'Sitio propio, con tu dominio, que se actualiza cuando publicas tus cambios desde el panel.',
       'Catálogo con categorías, buscador, filtros por marca y precio, y productos relacionados.',
-      'Ficha con fotos, video, descripción, características, garantía y disponibilidad («Disponible» o «Agotado»; nunca muestra cantidades).',
+      'Ficha con fotos, video, descripción, características, garantía y disponibilidad («Disponible» o «Agotado»; las cantidades quedan reservadas al panel).',
       'Carrito de consulta y botón «Comprar»: abre WhatsApp con el pedido escrito.',
       'Precios en bolivianos y en pesos argentinos, con la cotización del día.',
       'Cinco plantillas de color con modo día y noche, portada con carrusel, logo, mapa «Visítanos» y los datos de tu negocio.',
@@ -56,7 +56,7 @@ export const modulosNovutienda: readonly ModuloNovutienda[] = [
       'Existencias al día en la tienda y en hasta dos depósitos, con alerta de stock mínimo.',
       'Ingresos, traspasos entre almacenes y ajustes: cada uno con quién lo hizo y cuándo.',
       'Conteo ciego del inventario, con cierre por diferencias.',
-      'Mermas con aprobación: quien la pide no la aprueba.',
+      'Mermas con aprobación: la aprueba una persona distinta de quien la pide.',
       'Productos con número de serie por unidad y garantía.',
       'Importación y exportación por Excel o CSV, y copia de seguridad completa en Excel.',
       'Costos y ganancia por producto, visibles solo para el administrador.',
@@ -81,7 +81,7 @@ export const modulosNovutienda: readonly ModuloNovutienda[] = [
     puntos: [
       'Recibo no fiscal numerado, con garantía, serie y la cotización usada. Se imprime o sale en PDF.',
       'Envío por WhatsApp: tocas un botón y el recibo sale desde tu propio WhatsApp, sin costo extra.',
-      'Los recibos anulados quedan marcados «ANULADO» (no se borran) y hay búsqueda en el archivo.',
+      'Los recibos anulados quedan marcados «ANULADO» (se conservan) y hay búsqueda en el archivo.',
     ],
   },
   {
@@ -116,7 +116,7 @@ export const novutiendaProximamente = {
 export const novutiendaAlta = {
   titulo: 'Cómo empezar',
   bajada:
-    'Cada tienda la prepara nuestro equipo; no es un trámite de autoservicio. Recibes tu sitio con tu dominio, tu panel de gestión, tu espacio propio y separado de otros negocios, la carga inicial de tus productos por Excel y tus usuarios con sus roles. El precio se consulta según tu caso.',
+    'Cada tienda la prepara nuestro equipo; el alta la hacemos contigo. Recibes tu sitio con tu dominio, tu panel de gestión, tu espacio propio y separado de otros negocios, la carga inicial de tus productos por Excel y tus usuarios con sus roles. El precio se consulta según tu caso.',
 };
 
 export const novutiendaCierre = {

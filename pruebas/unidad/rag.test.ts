@@ -208,7 +208,7 @@ describe('corpus derivado del sitio', () => {
         expect(
           fragmento!.texto,
           `${plan.id}: «${c.texto}» va sin la advertencia de que no está disponible`,
-        ).toContain(`${c.texto} (todavía no está disponible`);
+        ).toContain(`${c.texto} (es una función próxima`);
       }
     }
   });
@@ -310,9 +310,9 @@ describe('corpus derivado del sitio', () => {
     expect(f, 'falta el fragmento bolsa-seguimiento').toBeDefined();
     expect(f!.texto).toContain('300 mensajes por USD 10');
     // Misma advertencia que las prestaciones próximas de los planes (prohibición 8).
-    expect(f!.texto).toContain('todavía no está disponible, es una función próxima');
+    expect(f!.texto).toContain('es una función próxima');
     expect(f!.texto).toContain('48 horas');
-    expect(f!.texto).toContain('NovuChat no lo cobra aparte');
+    expect(f!.texto).toContain('sin cargo adicional de NovuChat');
     expect(f!.texto, 'la regla no aclara que Meta puede cobrarlo').toContain('Meta puede cobrarlo en tu cuenta');
     expect(f!.texto).toContain('plantilla de marketing');
     // La frase de Meta no lleva cifras: solo se dice que Meta cobra aparte.
@@ -357,7 +357,7 @@ describe('corpus derivado del sitio', () => {
       expect(ids, 'el corpus simulado perdió el fragmento de la bolsa').toContain('bolsa-seguimiento');
       for (const f of simulado.filter((x) => ids.includes(x.id))) {
         expect(f.texto, `${f.id} sigue diciendo que no está disponible`).not.toMatch(
-          /todavía no está disponible|próxima|próximamente/i,
+          /es una función próxima|próxima|próximamente/i,
         );
       }
     } finally {
