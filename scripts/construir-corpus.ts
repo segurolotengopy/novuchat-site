@@ -2,6 +2,14 @@ import { precios } from '../src/contenido/precios.es';
 import { preguntas } from '../src/contenido/faq.es';
 import { verticales } from '../src/contenido/verticales.es';
 import { sitio } from '../src/contenido/sitio.es';
+import { aislamiento, tuCuenta, receptor } from '../src/contenido/plataforma.es';
+import {
+  novutiendaIntro,
+  modulosNovutienda,
+  novutiendaAsistente,
+  novutiendaProximamente,
+  novutiendaAlta,
+} from '../src/contenido/novutienda.es';
 import {
   heroe,
   problema,
@@ -9,6 +17,7 @@ import {
   comparativa,
   instalacion48,
   compromiso,
+  miniCrm,
 } from '../src/contenido/inicio.es';
 
 /**
@@ -100,7 +109,7 @@ export function construirCorpus(): Fragmento[] {
         .join(', ') +
       `. El más económico es ${precios.planes[0]!.nombre}, desde ${usd(precios.planes[0]!.precioUsd)} al mes. ` +
       `Aparte se paga una única instalación de ${usd(precios.instalacion.estandar)}. ` +
-      `El precio incluye el consumo de la inteligencia artificial. La mensajería de WhatsApp no está incluida: ` +
+      `El precio incluye el consumo de la inteligencia artificial. La mensajería de WhatsApp va aparte: ` +
       `el negocio la paga directamente a Meta, en su propia cuenta, y depende de su volumen. ` +
       `El cobro se hace en bolivianos, al Tipo de Cambio Oficial del Banco Central de Bolivia ` +
       `del primer día hábil de cada mes, que se mantiene durante todo ese mes. Estos son los planes habituales.`,
@@ -116,17 +125,17 @@ export function construirCorpus(): Fragmento[] {
         `El plan ${plan.nombre} cuesta ${usd(plan.precioUsd)} al mes, en modalidad prepago ` +
         `(cada mes se paga por adelantado), e incluye hasta ` +
         `${plan.conversaciones.toLocaleString('es-BO')} conversaciones mensuales. ` +
-        `Funciona con la propia cuenta de WhatsApp Business del negocio: la mensajería de WhatsApp no la cobra NovuChat, ` +
-        `el negocio la paga directamente a Meta. ${plan.resumen} ` +
+        `Funciona con la propia cuenta de WhatsApp Business del negocio: el negocio paga la mensajería de WhatsApp ` +
+        `directamente a Meta. ${plan.resumen} ` +
         `Incluye siempre: ${plan.incluye
-          .map((c) => (c.proximamente ? `${c.texto} (todavía no está disponible, es una función próxima)` : c.texto))
+          .map((c) => (c.proximamente ? `${c.texto} (es una función próxima)` : c.texto))
           .join('; ')}. ` +
         // El «o bien» tiene que estar EN el fragmento: si el asistente lista los
         // dos caminos seguidos, el cliente entiende que trae los dos, que es
         // exactamente el malentendido que la oferta nueva viene a evitar.
         // Cifras, no palabras: el verificador descarta un «2» del modelo si la
         // fuente solo dice «dos» (hallazgo 56; falló el 2026-09-15 con «2 caminos»).
-        `Además el negocio ELIGE 1 SOLO de estos 2 caminos, no los 2: ` +
+        `Además el negocio ELIGE 1 SOLO de estos 2 caminos: ` +
         plan.caminos.map((c) => `${c.titulo} — ${c.texto}`).join(' O BIEN ') +
         ` Si un negocio necesita los 2 caminos, contrata un plan para cada uno, ` +
         `cada uno en su propio número de WhatsApp.`,
@@ -160,7 +169,7 @@ export function construirCorpus(): Fragmento[] {
     id: 'que-necesitamos',
     titulo: precios.queNecesitamos.titulo,
     url: '/como-funciona',
-    texto: `${precios.queNecesitamos.titulo} para empezar: ${precios.queNecesitamos.items.join('; ')}. Tú no programas nada.`,
+    texto: `${precios.queNecesitamos.titulo} para empezar: ${precios.queNecesitamos.items.join('; ')}. Nosotros nos encargamos de toda la programación.`,
   });
 
   // Una sola bolsa: «La bolsa disponible es…»; varias: «Las bolsas disponibles son: …».
@@ -199,14 +208,14 @@ export function construirCorpus(): Fragmento[] {
     titulo: ex.titulo,
     url: '/precios',
     texto:
-      `OPCIÓN EXCEPCIONAL, que no es la oferta habitual y se consulta caso por caso. ${ex.paraQuien} ` +
+      `OPCIÓN EXCEPCIONAL, distinta de la oferta habitual: se consulta caso por caso. ${ex.paraQuien} ` +
       `Tiene los mismos precios que los planes habituales, con menos conversaciones: ` +
       precios.planes
         .map((p) => `${p.nombre} a ${usd(p.precioUsd)} al mes con hasta ${ex.conversaciones[p.id].toLocaleString('es-BO')} conversaciones`)
         .join(', ') +
       '. ' +
       `${ex.diferencias.join('. ')}. La instalación cuesta ${usd(ex.instalacionUsd)}, pago único por adelantado. ` +
-      `En esta opción la bolsa adicional es de ${ex.bolsa.conversaciones} conversaciones por ${usd(ex.bolsa.precioUsd)} y no vence. ${ex.nota}`,
+      `En esta opción la bolsa adicional es de ${ex.bolsa.conversaciones} conversaciones por ${usd(ex.bolsa.precioUsd)} y dura sin vencimiento. ${ex.nota}`,
   });
 
   // — Cómo se cuenta —
@@ -266,12 +275,48 @@ export function construirCorpus(): Fragmento[] {
   // — Preguntas frecuentes, una por pregunta —
   for (const p of preguntas) {
     fragmentos.push({
-      id: `faq-${ranurar(p.pregunta)}`,
+      // El id es clave para la calibración y la captación: no cambia al reescribir la pregunta.
+      id: p.pregunta === '¿Qué pasa si me atraso un mes en el pago?' ? 'faq-que-pasa-si-no-pago' : `faq-${ranurar(p.pregunta)}`,
       titulo: p.pregunta,
       url: '/preguntas-frecuentes',
       texto: `Pregunta: ${p.pregunta} Respuesta: ${p.respuesta}`,
     });
   }
+
+  // — La plataforma: aislamiento, cuenta propia, receptor y NovuTienda —
+  for (const [id, b] of [
+    ['plataforma-aislamiento', aislamiento],
+    ['plataforma-tu-cuenta', tuCuenta],
+    ['plataforma-receptor', receptor],
+  ] as const) {
+    fragmentos.push({
+      id,
+      titulo: b.titulo,
+      url: '/plataforma',
+      texto: `${b.titulo}. ${b.bajada} ${b.puntos.map((p) => `${p.titulo}: ${p.texto}`).join(' ')}`,
+    });
+  }
+  // — NovuTienda y miniCRM —
+  fragmentos.push({
+    id: 'novutienda-resumen',
+    titulo: 'NovuTienda',
+    url: '/novutienda',
+    texto: `${novutiendaIntro.titulo}. ${novutiendaIntro.bajada} ${novutiendaIntro.aclaracion} ${novutiendaAlta.titulo}. ${novutiendaAlta.bajada} ${novutiendaAsistente.titulo} (${novutiendaAsistente.etiqueta}). ${novutiendaAsistente.bajada} ${novutiendaProximamente.titulo} (${novutiendaProximamente.etiqueta}): ${novutiendaProximamente.puntos.join(' ')}`,
+  });
+  for (const m of modulosNovutienda) {
+    fragmentos.push({
+      id: `novutienda-${ranurar(m.titulo)}`,
+      titulo: `NovuTienda: ${m.titulo}`,
+      url: '/novutienda',
+      texto: `${m.titulo}. ${m.bajada} ${m.puntos.join(' ')}`,
+    });
+  }
+  fragmentos.push({
+    id: 'minicrm',
+    titulo: 'miniCRM',
+    url: '/',
+    texto: `${miniCrm.titulo} (${miniCrm.etiqueta}). ${miniCrm.bajada} ${miniCrm.puntos.map((p) => `${p.titulo}: ${p.texto}`).join(' ')} Próximamente: ${miniCrm.proximamente.texto}`,
+  });
 
   return fragmentos;
 }

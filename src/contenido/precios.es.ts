@@ -12,10 +12,10 @@ const instalacion: Instalacion = {
     'Flujos complejos entre varios departamentos',
   ],
   aMedidaNota:
-    'Es desarrollo a medida, cotizado caso por caso: no son funciones que el asistente traiga de serie.',
+    'Es desarrollo a medida, cotizado caso por caso: son funciones que se suman por encargo.',
   incluye: [
     'Configuración inicial llave en mano: recibes el asistente listo para atender',
-    'Nadie de NovuChat lee tus conversaciones sin que tú abras el acceso',
+    'NovuChat lee tus conversaciones solo cuando tú abres el acceso',
     'Conectamos tu número al canal oficial de WhatsApp Business de Meta; la cuenta queda a tu nombre',
     'Carga de tus servicios, precios, horarios y el tono del asistente',
     'Conexión con tu Google Calendar',
@@ -39,12 +39,12 @@ const bolsaSeguimiento: BolsaSeguimiento = {
   descripcion:
     'Sirve para los mensajes que tu negocio envía más de 48 horas después del último mensaje de su cliente, por ejemplo un seguimiento a la semana. Esos mensajes se compran con esta bolsa, solo con tu propia cuenta de WhatsApp Business. Además, Meta cobra cada uno de esos mensajes como plantilla de marketing en tu cuenta.',
   reglas: [
-    'Un seguimiento enviado dentro de las 48 horas va dentro de la conversación del cliente y NovuChat no lo cobra aparte, aunque el cliente responda. Meta puede cobrarlo en tu cuenta.',
-    'Los planes no incluyen mensajes de seguimiento fuera de las 48 horas.',
-    'Los recordatorios de una cita agendada, hasta 2 por cita, no cuentan como mensajes de seguimiento; Meta puede cobrarlos en tu cuenta.',
+    'Un seguimiento enviado dentro de las 48 horas va dentro de la conversación del cliente y va sin cargo adicional de NovuChat, aunque el cliente responda. Meta puede cobrarlo en tu cuenta.',
+    'Los mensajes de seguimiento fuera de las 48 horas van aparte de los planes.',
+    'Los recordatorios de una cita agendada, hasta 2 por cita, quedan fuera de la cuenta de mensajes de seguimiento; Meta puede cobrarlos en tu cuenta.',
     'Cualquier otro mensaje que tu negocio inicie más de 48 horas después del último mensaje de su cliente sí cuenta como seguimiento.',
   ],
-  avisoProximamente: 'La bolsa de seguimiento todavía no está disponible, es una función próxima.',
+  avisoProximamente: 'La bolsa de seguimiento es una función próxima.',
 };
 
 const bolsasResumen = bolsas
@@ -87,7 +87,7 @@ export const precios: Precios = {
       nombre: 'Impulso',
       precioUsd: 25,
       conversaciones: 200,
-      resumen: 'Para el negocio que empieza a perder mensajes por no dar abasto.',
+      resumen: 'Para el negocio que empieza a perder mensajes por falta de tiempo para responder.',
       caminos: [
         {
           icono: '📅',
@@ -120,7 +120,7 @@ export const precios: Precios = {
         {
           icono: '📅',
           titulo: 'Citas',
-          texto: 'Hasta 5 agendas, una por persona: nadie queda con 2 citas a la vez. Con recordatorio automático 24 horas antes.',
+          texto: 'Hasta 5 agendas, una por persona: cada cliente tiene su propio horario. Con recordatorio automático 24 horas antes.',
         },
         {
           icono: '🛒',
@@ -176,7 +176,7 @@ export const precios: Precios = {
       },
       {
         aQuien: 'A Meta, según lo que uses',
-        que: `La mensajería de WhatsApp. La pagas directamente a Meta, con tu tarjeta y en tu propia cuenta: NovuChat no la cobra. ${mensajeriaMeta}`,
+        que: `La mensajería de WhatsApp. La pagas directamente a Meta, con tu tarjeta y en tu propia cuenta. ${mensajeriaMeta}`,
       },
       {
         aQuien: 'A NovuChat, solo si la apruebas',
@@ -207,16 +207,16 @@ export const precios: Precios = {
   bolsasTexto: {
     titulo: 'Bolsas de conversaciones',
     texto:
-      'Si superas las conversaciones de tu plan, puedes sumar una bolsa. Las bolsas no vencen. Te avisamos al llegar al 80 % de tu plan para que decidas si te conviene una bolsa o subir de nivel, y nunca se cobra una bolsa sin que la apruebes.',
+      'Si superas las conversaciones de tu plan, puedes sumar una bolsa. Las bolsas duran sin vencimiento. Te avisamos al llegar al 80 % de tu plan para que decidas si te conviene una bolsa o subir de nivel, y cada bolsa se cobra solo cuando la apruebas.',
   },
 
   excepcional: {
     titulo: 'Opción excepcional: con la mensajería de Meta incluida',
     paraQuien:
-      'Para el negocio que no tiene ni quiere gestionar una cuenta de Meta. En esta modalidad las conversaciones de WhatsApp van incluidas en el precio y el número nuevo lo conseguimos nosotros. No es la oferta habitual: se ofrece caso por caso.',
+      'Para el negocio que prefiere que NovuChat se ocupe de la cuenta de Meta. En esta modalidad las conversaciones de WhatsApp van incluidas en el precio y el número nuevo lo conseguimos nosotros. Es una alternativa a la oferta habitual: se ofrece caso por caso.',
     conversaciones: { impulso: 100, crecimiento: 220, pro: 500 },
     diferencias: [
-      'Las conversaciones de WhatsApp con tus clientes van incluidas en el precio: no las pagas a Meta',
+      'Las conversaciones de WhatsApp con tus clientes van incluidas en el precio: el pago a Meta corre por nuestra cuenta',
       'El número nuevo lo conseguimos nosotros y va incluido en la instalación',
       'La instalación incluye la verificación del número ante Meta',
     ],
@@ -230,7 +230,7 @@ export const precios: Precios = {
     titulo: 'Cómo contamos las conversaciones',
     parrafos: [
       'Una conversación son hasta 25 respuestas del asistente a un mismo cliente dentro de 24 horas continuas. Si alguien te escribe a las nueve de la mañana, sigue preguntando al mediodía y cierra su pedido a las seis de la tarde, eso es una sola conversación. Si un mismo cliente necesita más de 25 respuestas en el día, el asistente sigue atendiéndolo y a partir de la respuesta 26 se cuenta una conversación nueva. Pasadas las 24 horas desde su primer mensaje, la cuenta vuelve a empezar.',
-      'Lo hacemos así porque no te castiga por conversar: una conversación de tres mensajes y una de veinte cuestan lo mismo. Cobrar por mensaje te obligaría a vigilar cuánto habla el asistente, y un asistente que responde corto vende menos. Y el asistente no deja a un cliente a medias por pasar de 25 respuestas.',
+      'Lo hacemos así porque conversar más te cuesta lo mismo: una conversación de tres mensajes y una de veinte cuestan lo mismo. Cobrar por mensaje te obligaría a vigilar cuánto habla el asistente, y un asistente que responde corto vende menos. Y el asistente completa cada conversación aun al pasar de 25 respuestas.',
       'En tu consola ves el mismo número que facturamos, y además dos datos que sirven para decidir: cuántas personas distintas atendiste y cuántos cierres se lograron.',
     ],
     glosario: [
@@ -242,16 +242,16 @@ export const precios: Precios = {
       {
         termino: 'Atención',
         definicion:
-          'Una persona distinta atendida en el período. Si el mismo cliente vuelve tres veces en el mes, son tres conversaciones y una sola atención. No se factura: es un dato para que sepas a cuánta gente distinta llegaste.',
+          'Una persona distinta atendida en el período. Si el mismo cliente vuelve tres veces en el mes, son tres conversaciones y una sola atención. Es un dato informativo, sin costo: sabes a cuánta gente distinta llegaste.',
       },
       {
         termino: 'Cierre',
         definicion:
-          'Una cita agendada o un pedido confirmado. Es lo que mide si el asistente está vendiendo, no solo respondiendo.',
+          'Una cita agendada o un pedido confirmado. Es lo que mide si el asistente está vendiendo, además de responder.',
       },
       {
         termino: 'Bolsa',
-        definicion: `Conversaciones adicionales para cuando superas las de tu plan: ${bolsasResumen}. No vence. Te avisamos al llegar al 80 % de tu plan, y nunca se cobra una bolsa sin que la apruebes.`,
+        definicion: `Conversaciones adicionales para cuando superas las de tu plan: ${bolsasResumen}. Dura sin vencimiento. Te avisamos al llegar al 80 % de tu plan, y cada bolsa se cobra solo cuando la apruebas.`,
       },
       {
         termino: 'Mensaje de seguimiento',

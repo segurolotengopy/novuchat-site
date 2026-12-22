@@ -38,9 +38,9 @@ export const conversacionHeroe: Turno[] = [
  * prototipo, que no tenía fuente (decisión del 2026-09-02).
  */
 export const problema = {
-  titulo: 'El 23 % de las empresas nunca responde',
+  titulo: 'El 23 % de las empresas deja a sus clientes sin respuesta',
   bajada:
-    'Y responder dentro de la primera hora hace siete veces más probable que la conversación termine en venta. No se pierde por precio: se pierde porque nadie contestó a tiempo. Un chatbot de botones tampoco lo arregla, porque se rompe apenas el cliente escribe distinto o cambia de opinión.',
+    'Y responder dentro de la primera hora hace siete veces más probable que la conversación termine en venta. Se pierde porque nadie contestó a tiempo. Un chatbot de botones se rompe apenas el cliente escribe distinto o cambia de opinión.',
   fuente: {
     texto:
       'Harvard Business Review, «The Short Life of Online Sales Leads» (2011), auditoría de 2.241 empresas.',
@@ -55,12 +55,12 @@ export const problema = {
     {
       titulo: 'Citas olvidadas',
       texto:
-        'En salones y consultorios, la gente olvida su turno y ese hueco ya no se recupera.',
+        'En salones y consultorios, la gente olvida su turno y ese hueco queda vacío.',
     },
     {
-      titulo: 'Clientes que no vuelven',
+      titulo: 'Clientes que se alejan',
       texto:
-        'Nada les recuerda que existes. La primera compra fue buena y no hubo una segunda.',
+        'Sin un recordatorio tuyo, te olvidan. La primera compra fue buena y quedó sola.',
     },
     {
       titulo: 'Equipo desgastado',
@@ -100,7 +100,7 @@ export const capacidades = [
   {
     titulo: 'Deriva a una persona',
     texto:
-      'Cuando no está seguro, o cuando el cliente lo pide, pasa la conversación a tu equipo. No improvisa.',
+      'Cuando no está seguro, o cuando el cliente lo pide, pasa la conversación a tu equipo. Responde solo con la información que cargaste.',
   },
   {
     titulo: 'Consola para el dueño',
@@ -111,14 +111,14 @@ export const capacidades = [
 
 /** IA de verdad contra árboles de botones. */
 export const comparativa = {
-  titulo: 'IA de verdad, no un árbol de botones',
+  titulo: 'IA de verdad, más allá de un árbol de botones',
   columnas: [
     {
       titulo: 'Chatbot de botones',
       puntos: [
         'Se rompe si el cliente escribe distinto de lo previsto',
-        'Obliga a elegir de un menú, aunque nada encaje',
-        'No entiende «cámbiame a las seis» ni «cuánto sale con el envío»',
+        'Obliga a elegir de un menú aunque lo que el cliente necesita quede fuera de las opciones',
+        'Se limita a frases previstas: «cámbiame a las seis» o «cuánto sale con el envío» quedan en el menú',
         'El cliente termina pidiendo hablar con una persona',
       ],
     },
@@ -138,7 +138,7 @@ export const comparativa = {
 export const instalacion48 = {
   titulo: 'Lo instalamos en 48 horas desde que tu cuenta está lista',
   bajada:
-    'Las 48 horas corren desde que tengas tu cuenta de WhatsApp Business lista y nos entregues tu información. Tú no programas nada: conectamos tu número al canal oficial de WhatsApp Business de Meta; la cuenta queda a tu nombre.',
+    'Las 48 horas corren desde que tengas tu cuenta de WhatsApp Business lista y nos entregues tu información. Nosotros nos encargamos de toda la programación: conectamos tu número al canal oficial de WhatsApp Business de Meta; la cuenta queda a tu nombre.',
   pasos: [
     {
       titulo: 'Análisis',
@@ -214,4 +214,61 @@ export const cierre = {
   titulo: '¿Lo vemos en tu negocio?',
   bajada:
     'Te mostramos el asistente funcionando con los servicios y los precios de tu propio negocio. Sin compromiso.',
+};
+
+/**
+ * miniCRM (sección de la portada). Datos de la sesión de NovuChat (2026-12-09),
+ * tomados del módulo y del código. Decisión de Andres (2026-12-09): «incluido
+ * en todos los planes». Nada de «tiempo real», «CRM completo», «nunca se pierde
+ * un contacto», «sincroniza en ambos sentidos» ni que el asistente haga
+ * seguimiento por su cuenta. Los ejemplos son ficticios.
+ */
+export const miniCrm = {
+  titulo: 'miniCRM: cada contacto, en una hoja de Google tuya',
+  etiqueta: 'Incluido en todos los planes',
+  bajada:
+    'El asistente anota a cada persona que te escribe en una hoja de Google de tu negocio, con lo que pidió y un resumen de la conversación. Tú la abres, la ordenas y le agregas tus propias columnas. Es una hoja de cálculo que ya sabes usar.',
+  puntos: [
+    {
+      titulo: 'Una fila por conversación',
+      texto:
+        'El asistente crea una fila por conversación (todos sus mensajes juntos), y la va completando mientras el cliente escribe: nombre, teléfono, qué pidió, día y horario que prefiere, un resumen y si hizo falta pasar la conversación a tu equipo.',
+    },
+    {
+      titulo: 'Columnas tuyas, que respeta',
+      texto:
+        'Valor, responsable, estado, próxima acción y tu propio diagnóstico son columnas de tu equipo: el asistente las deja como las escribiste. Si corriges un nombre, queda tu corrección.',
+    },
+    {
+      titulo: 'Hasta 5 personas con acceso',
+      texto:
+        'Compartes la hoja con hasta 5 cuentas de Gmail de tu equipo. Desde la consola hay un botón «Abrir miniCRM».',
+    },
+    {
+      titulo: 'Lo que conviene saber',
+      texto:
+        'La hoja se actualiza durante la conversación, con algo de demora, y lo que escribe tu equipo queda fuera de lo que lee el asistente. Si editas a mano una columna que llena el asistente, puede reescribirse en la siguiente actualización.',
+    },
+  ],
+  ejemploTitulo: 'Un ejemplo, con negocios ficticios',
+  ejemploColumnas: ['ID', 'Fecha', 'Nombre', 'Negocio', 'Teléfono', 'Etapa', 'Qué pidió', 'Resumen', 'Derivación'],
+  ejemploFilas: [
+    ['L-0001', '02/12/2026', 'Carla M.', 'Salón Aurora', '59170000001', 'Nuevo', 'Corte y color', 'Pidió corte y color para el sábado, por la tarde', 'No'],
+    ['L-0002', '02/12/2026', 'Jorge P.', 'Parrilla El Fogón', '59170000002', 'Nuevo', 'Parrillada familiar', 'Consultó el precio de una parrillada para 6', 'Sí'],
+  ],
+  ejemploNota:
+    'Datos de ejemplo. Los valores de cada columna, como las etapas, los define cada negocio.',
+  proximamente: {
+    etiqueta: 'Próximamente',
+    texto:
+      'Moneda y listas configurables desde la consola, dar acceso a la hoja desde la consola y tableros o reportes. Son funciones próximas.',
+  },
+};
+
+/** NovuTienda en la portada. */
+export const novutiendaPortada = {
+  titulo: 'NovuTienda: para comercios que venden productos',
+  bajada:
+    'Un sitio de ventas con tu dominio, inventario con varios almacenes, caja con arqueo y recibos, todo en un panel y conectado a tu asistente de WhatsApp. Conoce todo lo que incluye.',
+  cta: 'Conocer NovuTienda',
 };

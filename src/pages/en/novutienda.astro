@@ -1,0 +1,206 @@
+---
+import Base from '../../layouts/Base.astro';
+import { capturasNovutienda } from '../../contenido/novutienda.es';
+
+const capturas = [
+  'Sample store website with a featured product, its price and the Add and Buy buttons.',
+  'Catalogue and site panel with the publishing status and the Publish the site button.',
+  'Stock of a product in the store and in two warehouses, with its total.',
+  'Till cart with three products, the warehouse of each one and the total.',
+  'Numbered receipt marked as a non-fiscal voucher, with product, serial number, warranty and total.',
+  'List of people with panel access and their role: seller, supervisor or administrator.',
+];
+const pies = [
+  'The store website.',
+  'Catalogue and site publishing.',
+  'Stock by warehouse.',
+  'Till: the cart of a sale.',
+  'Non-fiscal receipt.',
+  'Users and roles.',
+];
+
+const modulos = [
+  {
+    titulo: 'Your store website',
+    bajada: 'Your customers see your catalogue and write to you on WhatsApp with the order already drafted.',
+    puntos: [
+      'Your own website on your own domain, updated when you publish your changes from the panel.',
+      'Catalogue with categories, search, brand and price filters, and related products.',
+      'Product page with photos, video, description, features, warranty and availability ("Available" or "Sold out"; it never shows quantities).',
+      'Enquiry cart and a "Buy" button that opens WhatsApp with the order written out.',
+      'Prices in Bolivian bolivianos and Argentine pesos, with the day exchange rate.',
+      'Five colour templates with day and night mode, a carousel front page, logo, "Visit us" map and your business details.',
+      'Optional measurement with Google, Meta and TikTok: it only turns on if the visitor accepts the cookie notice.',
+    ],
+  },
+  {
+    titulo: 'Catalogue and photos',
+    bajada: 'Everything is managed from the panel, without asking anyone.',
+    puntos: [
+      'Create, edit, hide and publish products, with a checklist that tells you what is missing on each one.',
+      'Photo and video upload: they are optimised automatically and GPS location is removed.',
+      'Site texts, WhatsApp number, template preview and a "Publish the site" button.',
+    ],
+  },
+  {
+    titulo: 'Stock',
+    bajada: 'You know what you have and where, and who moved what.',
+    puntos: [
+      'Up-to-date stock in the store and in up to two warehouses, with a minimum-stock alert.',
+      'Receipts, transfers between warehouses and adjustments, each with who did it and when.',
+      'Blind stock count, closed by differences.',
+      'Write-offs with approval: whoever asks for one does not approve it.',
+      'Products with a serial number per unit and warranty.',
+      'Import and export by Excel or CSV, and a full Excel backup.',
+      'Costs and profit per product, visible only to the administrator.',
+    ],
+  },
+  {
+    titulo: 'Till',
+    bajada: 'Sell at the counter and close each shift with a count per currency.',
+    puntos: [
+      'Sales with search, cart and sales on hold.',
+      'Payment in cash with change calculation, QR or transfer (recorded by hand), approved credit and mixed payment.',
+      'Shift opening and closing with a count per currency.',
+      'Discounts capped by role; above the cap, a supervisor approves them with a reason.',
+      'Voids approved by a supervisor, without deleting the sale.',
+      'Cash in and out, bank deposits with slip, and fines.',
+      'Live till supervision and sales and profit reports.',
+    ],
+  },
+  {
+    titulo: 'Receipts',
+    bajada: 'A clear voucher for every sale, with your name on it.',
+    puntos: [
+      'Numbered non-fiscal receipt, with warranty, serial number and the exchange rate used. Printed or as PDF.',
+      'Sent by WhatsApp: you tap a button and the receipt goes out from your own WhatsApp, at no extra cost.',
+      'Voided receipts are marked "VOID" (never deleted) and the archive is searchable.',
+    ],
+  },
+  {
+    titulo: 'Users and control',
+    bajada: 'Each person sees only what concerns them.',
+    puntos: [
+      'Three roles: seller, supervisor and administrator, each with its own menu.',
+      'Sign-in with email and password, and user invitations by email.',
+      'A single web panel that works on phone and computer, with built-in help.',
+      'A record of who did what, downloadable in Excel.',
+      'Official exchange rate set automatically (Central Bank of Bolivia and Argentine banks), or by hand with history, and configurable price rounding.',
+    ],
+  },
+];
+---
+
+<Base
+  titulo="NovuTienda — store website, stock and till for your shop"
+  descripcion="A sales website on your domain, stock across warehouses, a till with cash count and receipts, connected to your WhatsApp assistant."
+  rutaAlterna="/novutienda"
+>
+  <section class="seccion">
+    <div class="contenedor">
+      <h1>NovuTienda: your store, your stock and your till in one place</h1>
+      <p class="seccion-bajada" style="font-size: 18px">
+        A sales website on your own domain, a panel to manage the catalogue, stock
+        and till, and receipts with your name. It works on phone and computer, and
+        connects with your NovuChat WhatsApp assistant.
+      </p>
+      <p class="texto-apagado" style="margin-top: var(--space-4); font-size: 14px">
+        The receipt NovuTienda issues is a non-fiscal voucher. The official invoice is still issued separately.
+      </p>
+      <div class="heroe-acciones">
+        <a class="btn btn-cta btn-grande" href="/demo">Request a demonstration</a>
+        <a class="btn btn-secondary btn-grande" href="/en/contacto">Talk to a person</a>
+      </div>
+    </div>
+  </section>
+
+  {
+    modulos.map((m, i) => (
+      <section class={i % 2 === 0 ? 'seccion seccion-alterna' : 'seccion'}>
+        <div class="contenedor">
+          <h2 class="seccion-titulo">{m.titulo}</h2>
+          <p class="seccion-bajada">{m.bajada}</p>
+          <ul class="plan-lista" style="max-width: var(--ancho-lectura)">
+            {m.puntos.map((p) => (
+              <li>{p}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    ))
+  }
+
+  <section class="seccion">
+    <div class="contenedor">
+      <h2 class="seccion-titulo">What it looks like</h2>
+      <p class="seccion-bajada">Real screenshots of the panel and the site, with a sample store.</p>
+      <div class="capturas">
+        {
+          capturasNovutienda.map((c, i) => (
+            <figure class="captura">
+              <img
+                src={`/imagenes/novutienda-${c.archivo}.webp`}
+                alt={capturas[i]}
+                width={c.ancho}
+                height={c.alto}
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>{pies[i]}</figcaption>
+            </figure>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion seccion-alterna">
+    <div class="contenedor">
+      <h2 class="seccion-titulo">
+        Connected to your WhatsApp assistant
+        <span class="tag" style="margin-left: 8px">Integration available</span>
+      </h2>
+      <p class="seccion-bajada">
+        NovuTienda connects with the NovuChat assistant: the assistant checks your
+        catalogue, prices and availability, and when an order is confirmed or
+        voided, stock is deducted or returned automatically. The connection is
+        set up together with your onboarding.
+      </p>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <div class="contenedor">
+      <h2 class="seccion-titulo">
+        Coming soon
+        <span class="tag tag-proximamente" style="margin-left: 8px">Coming soon</span>
+      </h2>
+      <ul class="plan-lista" style="max-width: var(--ancho-lectura)">
+        <li>The currency will be chosen automatically from the visitor's country, without asking.</li>
+        <li>Barcode reader to load serial numbers.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="seccion seccion-alterna">
+    <div class="contenedor">
+      <h2 class="seccion-titulo">How to start</h2>
+      <p class="seccion-bajada">
+        Our team sets up each store; it is not a self-service process. You get your
+        website on your domain, your management panel, your own space separate
+        from other businesses, the initial upload of your products by Excel and
+        your users with their roles. Pricing is quoted for your case.
+      </p>
+    </div>
+  </section>
+
+  <section class="seccion banda">
+    <div class="contenedor" style="text-align: center">
+      <h2 class="seccion-titulo" style="margin-inline: auto">Want to see it working with your products?</h2>
+      <p class="seccion-bajada" style="margin-inline: auto">
+        Tell us what you sell and we will show you NovuTienda with a sample store.
+      </p>
+      <a class="btn btn-cta btn-grande" href="/demo">Request a demonstration</a>
+    </div>
+  </section>
+</Base>

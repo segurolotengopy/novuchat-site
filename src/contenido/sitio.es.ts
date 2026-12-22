@@ -10,7 +10,7 @@ import type { Sitio } from './tipos';
  */
 export const sitio: Sitio = {
   nombre: 'NovuChat',
-  lema: 'El primer empleado de tu negocio que nunca duerme.',
+  lema: 'El primer empleado de tu negocio que trabaja las 24 horas.',
 
   contacto: {
     correo: 'novuchat@novuchat.site',
@@ -33,6 +33,7 @@ export const sitio: Sitio = {
     { texto: 'Cómo funciona', ruta: '/como-funciona' },
     { texto: 'Soluciones', ruta: '/soluciones/salud-belleza' },
     { texto: 'Consola', ruta: '/consola' },
+    { texto: 'Plataforma', ruta: '/plataforma' },
     { texto: 'Precios', ruta: '/precios' },
     { texto: 'Nosotros', ruta: '/nosotros' },
   ],
@@ -46,6 +47,8 @@ export const sitio: Sitio = {
         { texto: 'Gastronomía', ruta: '/soluciones/gastronomia' },
         { texto: 'Comercio y Retail', ruta: '/soluciones/comercio' },
         { texto: 'La consola', ruta: '/consola' },
+        { texto: 'La plataforma', ruta: '/plataforma' },
+        { texto: 'NovuTienda', ruta: '/novutienda' },
         { texto: 'Precios', ruta: '/precios' },
       ],
     },

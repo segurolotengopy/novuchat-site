@@ -1,0 +1,113 @@
+---
+import Base from '../layouts/Base.astro';
+import {
+  novutiendaIntro,
+  modulosNovutienda,
+  novutiendaAsistente,
+  novutiendaProximamente,
+  novutiendaAlta,
+  novutiendaCierre,
+  capturasNovutienda,
+} from '../contenido/novutienda.es';
+---
+
+<Base
+  titulo="NovuTienda — sitio de ventas, inventario y caja para tu comercio"
+  descripcion="Un sitio de ventas con tu dominio, inventario con varios almacenes, caja con arqueo y recibos, conectados a tu asistente de WhatsApp."
+  rutaAlterna="/en/novutienda"
+  migajas={[
+    { nombre: 'Inicio', ruta: '/' },
+    { nombre: 'NovuTienda', ruta: '/novutienda' },
+  ]}
+>
+  <section class="seccion">
+    <div class="contenedor">
+      <h1>{novutiendaIntro.titulo}</h1>
+      <p class="seccion-bajada" style="font-size: 18px">{novutiendaIntro.bajada}</p>
+      <p class="texto-apagado" style="margin-top: var(--space-4); font-size: 14px">
+        {novutiendaIntro.aclaracion}
+      </p>
+      <div class="heroe-acciones">
+        <a class="btn btn-cta btn-grande" href="/demo">Pedir una demostración</a>
+        <a class="btn btn-secondary btn-grande" href="/contacto">Hablar con una persona</a>
+      </div>
+    </div>
+  </section>
+
+  {
+    modulosNovutienda.map((m, i) => (
+      <section class={i % 2 === 0 ? 'seccion seccion-alterna' : 'seccion'}>
+        <div class="contenedor">
+          <h2 class="seccion-titulo">{m.titulo}</h2>
+          <p class="seccion-bajada">{m.bajada}</p>
+          <ul class="plan-lista" style="max-width: var(--ancho-lectura)">
+            {m.puntos.map((p) => (
+              <li>{p}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    ))
+  }
+
+  <section class="seccion">
+    <div class="contenedor">
+      <h2 class="seccion-titulo">Así se ve</h2>
+      <p class="seccion-bajada">Capturas reales del panel y del sitio, con una tienda de ejemplo.</p>
+      <div class="capturas">
+        {
+          capturasNovutienda.map((c) => (
+            <figure class="captura">
+              <img
+                src={`/imagenes/novutienda-${c.archivo}.webp`}
+                alt={c.alt}
+                width={c.ancho}
+                height={c.alto}
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>{c.pie}</figcaption>
+            </figure>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion seccion-alterna">
+    <div class="contenedor">
+      <h2 class="seccion-titulo">
+        {novutiendaAsistente.titulo}
+        <span class="tag" style="margin-left: 8px">{novutiendaAsistente.etiqueta}</span>
+      </h2>
+      <p class="seccion-bajada">{novutiendaAsistente.bajada}</p>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <div class="contenedor">
+      <h2 class="seccion-titulo">
+        {novutiendaProximamente.titulo}
+        <span class="tag tag-proximamente" style="margin-left: 8px">{novutiendaProximamente.etiqueta}</span>
+      </h2>
+      <ul class="plan-lista" style="max-width: var(--ancho-lectura)">
+        {novutiendaProximamente.puntos.map((p) => <li>{p}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="seccion seccion-alterna">
+    <div class="contenedor">
+      <h2 class="seccion-titulo">{novutiendaAlta.titulo}</h2>
+      <p class="seccion-bajada">{novutiendaAlta.bajada}</p>
+    </div>
+  </section>
+
+  <section class="seccion banda">
+    <div class="contenedor" style="text-align: center">
+      <h2 class="seccion-titulo" style="margin-inline: auto">{novutiendaCierre.titulo}</h2>
+      <p class="seccion-bajada" style="margin-inline: auto">{novutiendaCierre.bajada}</p>
+      <a class="btn btn-cta btn-grande" href="/demo">Pedir una demostración</a>
+    </div>
+  </section>
+</Base>
