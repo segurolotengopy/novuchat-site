@@ -1,6 +1,6 @@
 # Acta de pase a producción — novuchat.site — v0.5.12 — 2026-12-23
 
-Commit candidato: 12bbd76 (origin/main) | Run CI en main: 51363176617 (success) | Modo: A | Preparado por: Claude Code (skill pase-a-produccion) | Aprueba: Andres (pendiente)
+Commit candidato: 12bbd76 (origin/main) | Run CI en main: 51363176617 (success) | Modo: A | Preparado por: Claude Code (skill pase-a-produccion) | Aprobó: Andres (2026-12-23, botones en el chat); etiqueta `v0.5.12` firmada sobre 4ccd2ee; desplegado, run 51369994065
 
 ## Cambios incluidos (desde v0.5.11)
 - fix(deps): `astro` fijado en 7.4.7 exacto; 7.5.x rompe `astro check` (`client:idle`, `client:visible`) (#134; cierra #109 y #116).
@@ -41,3 +41,8 @@ Las Functions (semver, fast-xml-parser) no vuelven con ese comando: se redesplie
 1. Decidir si se despliega con FormSubmit caído (el lead sigue guardándose en Firestore con `avisado=false`).
 2. Etiqueta firmada `v0.5.12` y aprobación del Environment `production`, ambas por Andres.
 3. Tras el despliegue: probar en vivo la portada, `/contacto` y una pregunta al asistente.
+
+## Resultado del despliegue (2026-12-23)
+- Run 51369994065: `desplegar-produccion` y `post-despliegue` en success. Hosting y las Functions `asistente` y `lead` actualizadas a las 15:37 UTC.
+- En vivo: portada y `/contacto` responden 200; `tienda.novuchat.site` responde 301; el asistente respondió «¿Cuánto cuesta?» con los tres planes en dólares, coherentes con `/precios`.
+- No verificado: Lighthouse y celular real. El correo de leads sigue sin aviso (FormSubmit 522): no se repitió la prueba tras el despliegue.
