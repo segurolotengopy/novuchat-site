@@ -3,13 +3,17 @@
 > Bitácora viva del proyecto. Se actualiza al cerrar cada sesión de trabajo.
 > **Nunca** contiene secretos: claves, tokens ni valores de `.env`.
 
-Última actualización: **2026-12-10** (`v0.5.10` publicada)
+Última actualización: **2026-12-23** (`v0.5.12` publicada)
 
 ## 0. Novedades desde `v0.5.5` (lo de abajo es anterior y puede estar superado)
 
 - `v0.5.6` a `v0.5.8`: página `/plataforma` y capturas reales en `/consola` (actas en `docs/produccion/`).
 - `v0.5.9`: `/novutienda` y `/en/novutienda`, sección miniCRM y NovuTienda en la portada, índice del asistente con 59 fragmentos.
 - `v0.5.10` (2026-12-16): textos del asistente en positivo; excepción: «comprobante no fiscal». El título grande de la portada sigue con «nunca duerme».
+- `v0.5.11` (2026-12-16): segunda tanda de textos en positivo, índice con huella `b5e466c9…`.
+- `v0.5.12` (2026-12-23): solo dependencias: `astro` fijo en 7.4.7 (7.5.x rompe `astro check`), `domutils` 4.1.2, 7 PR de Dependabot, excepción CKV_GHA_7 hasta 2027-03-30. Acta `docs/produccion/acta-v0.5.12.md`.
+- **Correo de leads caído (2026-12-23):** FormSubmit responde 522; el lead se guarda en Firestore con `avisado=false` pero no sale el aviso. Repetir la prueba en `/contacto` cuando vuelva; si sigue caído, decidir con Andres el paso a Resend. Hay un lead de prueba («Prueba Salón Aurora») en Firestore.
+- Pendientes de Andres: fecha de renovación de `novuchat.site` (Namecheap) y a quién llegan los avisos del presupuesto de Firebase (USD 10 al mes).
 - Decisiones de Andres: miniCRM incluido en todos los planes; NovuTienda «a consultar», sin precios ni topes publicados; `tienda.novuchat.site` redirige a `/novutienda`.
 - `tienda.novuchat.site`: segundo sitio de Hosting `novuchat-tienda` (config en `redirecciones/tienda/`), se publica a mano, no por el pipeline.
 - `constienda.novuchat.site`: en espera de la revisión de Andres.
