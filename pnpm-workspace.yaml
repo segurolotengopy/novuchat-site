@@ -10,3 +10,4 @@ allowBuilds:
 # navegador no lo empaqueta. Quitar cuando @firebase/firestore suba su rango.
 overrides:
   '@grpc/grpc-js': 1.14.5
+  domutils: 4.1.2
