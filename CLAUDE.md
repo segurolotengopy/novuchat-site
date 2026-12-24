@@ -3,10 +3,10 @@
 Sitio web comercial de **NovuChat** (asistentes conversacionales de WhatsApp con IA para
 PyMEs bolivianas). Proyecto Firebase **`novuchat-site`** (cuenta alberdi.andres,
 propietario), dominio **novuchat.site**, repositorio público
-`github.com/segurolotengopy/novuchat-site`. Empresa: AAB1 (www.aab1.website).
+`github.com/segurolotengopy/novuchat-site`. Empresa: AAB1 (www.aab1.website; dato interno, no va en el sitio ni en el RAG).
 
 Proyecto de **Andres** (arquitectura, infraestructura, comercial) y **Silvana** (diseño
-funcional, material comercial)..
+funcional, material comercial).
 
 ## Lea primero
 
@@ -157,7 +157,7 @@ pnpm rag:calibrar        # mide la recuperación y el umbral contra el índice r
 
   *Riesgo residual mientras no se haga:* **el camino de llamada del cliente no se
   ejercita en local**, y es exactamente donde vivía el fallo de región que
-  sobrevivió once pases de revisión. Hoy lo cubre la guarda de build de la región
+  sobrevivió once pases a producción. Hoy lo cubre la guarda de build de la región
   y las pruebas de humo; nada más.
 
 - **Si cambia el contenido del sitio hay que reindexar** (`pnpm rag:indexar`) y
@@ -177,6 +177,8 @@ pnpm rag:calibrar        # mide la recuperación y el umbral contra el índice r
   ver `~/NovuChat/admin/LEEME.md`).
 - Al terminar una sesión, actualice `ESTADO.md` (crear en la primera sesión): dónde
   estamos, decisiones, hallazgos que costaron tiempo, próximos pasos. Nunca secretos.
+- Además de lo que indica la delegación, `seguridad` revisa todo cambio en la CSP, las reglas
+  de Firestore, las Functions `asistente` y `lead` o el formulario de leads.
 - Estándar DevSecOps v2 del repositorio (`aplicar-estandar-devsecops`) y
   `pase-a-produccion` para cada release con etiqueta `vX.Y.Z`.
 
@@ -185,7 +187,7 @@ pnpm rag:calibrar        # mide la recuperación y el umbral contra el índice r
 Aprobar el Environment `production` de cada versión, los registros DNS y la renovación de
 los dominios (`novuchat.site`, `www`, `consola.novuchat.site`), las pantallas de Meta y de
 terceros que exigen a una persona, la revisión de privacidad y términos y el documento
-comercial de Silvana. Todo lo demás lo ejecuta y verifica Claude Code. Los secretos van a
+comercial de Silvana. Todo lo demás lo ejecuta y verifica Claude Code; fusionar, publicar, borrar, gastar, secretos y permisos o IAM, solo con el botón de Andres. Los secretos van a
 Secret Manager (por ejemplo `FORMSUBMIT_ALIAS`) y su valor nunca pasa por el chat.
 
 ## Delegación entre agentes y costo
