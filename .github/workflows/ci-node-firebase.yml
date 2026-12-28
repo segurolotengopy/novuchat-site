@@ -367,7 +367,7 @@ jobs:
       # Environment `production`, al que solo se llega tras la aprobación
       # humana, y un job de PR no lo ve.
       - name: Autenticar en GCP (WIF + impersonación, cuenta de vistas previas)
-        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3
+        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3
         with:
           workload_identity_provider: ${{ secrets.GCP_WIF_PROVIDER }}
           service_account: ${{ secrets.GCP_SA_DEPLOY_PREVIA }}
@@ -497,7 +497,7 @@ jobs:
           path: dist
 
       - name: Autenticar en GCP (WIF + impersonación, SA de producción)
-        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3
+        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3
         with:
           workload_identity_provider: ${{ secrets.GCP_WIF_PROVIDER }}
           service_account: ${{ secrets.GCP_SA_DEPLOY_PROD }}
@@ -627,7 +627,7 @@ jobs:
 
       - name: Autenticar en GCP para rollback
         if: steps.salud.outputs.ok == 'false'
-        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3
+        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3
         with:
           workload_identity_provider: ${{ secrets.GCP_WIF_PROVIDER }}
           service_account: ${{ secrets.GCP_SA_DEPLOY_PROD }}
