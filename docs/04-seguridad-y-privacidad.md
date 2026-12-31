@@ -153,7 +153,7 @@ responsabilidad (dependencia de Meta y proveedores de IA); ley y jurisdicción.
 - [ ] Ningún dominio externo fuera de la lista: `google.com`, `gstatic.com`,
       `*.googleapis.com` (App Check), `*.cloudfunctions.net` (o rewrite).
 - [ ] Secretos creados en Secret Manager: `SAL_HASH` y `FORMSUBMIT_ALIAS` (el asistente usa Vertex AI con la cuenta de servicio, sin clave de API)
-      (requiere a Andres).
+      (los crea Claude Code con el botón de Andres).
 - [ ] App Check registrado (requiere a Andres); modo monitoreo activo.
 - [ ] Presupuesto con alerta en `novuchat-site` (requiere a Andres).
 - [ ] WIF configurado con condición estricta (requiere a Andres); ninguna clave JSON.

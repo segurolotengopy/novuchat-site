@@ -26,8 +26,8 @@
 
 **Fases 0, 1 y 2 construidas.** El sitio tiene sus dieciocho rutas y su sistema
 de diseño; el backend tiene las dos Functions, el RAG estricto y las islas que
-encienden el formulario y el asistente. Falta **generar el índice del RAG** (la
-única pieza que necesita la clave de Gemini), crear los secretos y desplegar.
+encienden el formulario y el asistente. (Estado de entonces; hoy el sitio
+está publicado y el asistente usa Vertex AI, sin clave de Gemini.)
 
 | Pieza | Estado |
 |---|---|

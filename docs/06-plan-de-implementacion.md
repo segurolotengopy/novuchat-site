@@ -83,8 +83,8 @@ base; D1.
        nunca funcionaron desde un navegador. Ver ESTADO.md, hallazgos 46-48. -->
 - Crear en Secret Manager los secretos que use el sitio (hoy `SAL_HASH` y `FORMSUBMIT_ALIAS`;
   el asistente usa Vertex AI con la cuenta de servicio, sin clave de API ni `RESEND_API_KEY`).
-  Claude Code los crea con un script revisado que no muestra el valor; Andres solo pone la
-  clave que el sistema le exija a una persona, pedida con botón.
+  Claude Code los crea, con el botón de Andres, con un script revisado que no muestra el valor;
+  Andres solo pone la clave que el sistema le exija a una persona, pedida con botón.
 - App Check: registrar la app web con reCAPTCHA Enterprise y compartir la **clave de
   sitio** (es pública; va en `.env` como `PUBLIC_RECAPTCHA_SITE_KEY`).
 - D4, D7.
@@ -101,8 +101,8 @@ base; D1.
 3. `scripts/desplegar-local.sh` como respaldo manual (sin `--force`, sin push automático).
 
 **Requiere a Andres:** Workload Identity Federation (pool, proveedor GitHub con
-condición estricta, cuenta de servicio con roles mínimos) — Claude Code entrega los
-comandos `gcloud` exactos; secretos y variables en GitHub (`WIF_PROVIDER`,
+condición estricta, cuenta de servicio con roles mínimos) — la sesión principal la
+configura con el botón de Andres (permisos e IAM); secretos y variables en GitHub (`WIF_PROVIDER`,
 `WIF_SERVICE_ACCOUNT`, `FIREBASE_PROJECT_ID`); dominio `novuchat.site` + `www` en
 Hosting y registros DNS en el registrador; D3 y los cuatro pasos de dominio de la
 consola (doc 03 §7).
