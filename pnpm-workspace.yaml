@@ -11,3 +11,8 @@ allowBuilds:
 overrides:
   '@grpc/grpc-js': 1.14.5
   domutils: 4.1.2
+  # Avisos HIGH nuevos (2026-12-31) en dependencias de desarrollo: ws (vía lighthouse >
+  # puppeteer-core) corregido en 8.23.4 y js-yaml (vía stylelint > cosmiconfig) en 4.3.3.
+  # Ninguna llega al sitio publicado. Quitar cuando lighthouse y stylelint suban su rango.
+  'ws@>=8.0.0 <8.23.4': 8.23.4
+  'js-yaml@>=4.0.0 <4.3.3': 4.3.3
