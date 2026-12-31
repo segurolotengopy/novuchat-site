@@ -120,7 +120,7 @@ consola (doc 03 §7).
 6. Despliegue `v1.0.0`; declarar la URL de privacidad en la app de Meta.
 
 **Requiere a Andres:** revisión legal de privacidad/términos; aprobación del contenido;
-ejecución del tag de producción.
+aprobación del Environment `production` de cada versión.
 
 ---
 
