@@ -152,7 +152,7 @@ responsabilidad (dependencia de Meta y proveedores de IA); ley y jurisdicción.
 - [ ] `pnpm csp` sin ningún "Refused to".
 - [ ] Ningún dominio externo fuera de la lista: `google.com`, `gstatic.com`,
       `*.googleapis.com` (App Check), `*.cloudfunctions.net` (o rewrite).
-- [ ] Secretos creados en Secret Manager: `GEMINI_API_KEY`, `RESEND_API_KEY`
+- [ ] Secretos creados en Secret Manager: `SAL_HASH` y `FORMSUBMIT_ALIAS` (el asistente usa Vertex AI con la cuenta de servicio, sin clave de API)
       (requiere a Andres).
 - [ ] App Check registrado (requiere a Andres); modo monitoreo activo.
 - [ ] Presupuesto con alerta en `novuchat-site` (requiere a Andres).

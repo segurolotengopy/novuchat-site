@@ -81,9 +81,10 @@ base; D1.
        de Andres del 2026-09-02 (ver CLAUDE.md). Dejarlo escrito no era inocuo:
        `PUBLIC_REGION_FUNCTIONS` conservó ese valor y el asistente y el formulario
        nunca funcionaron desde un navegador. Ver ESTADO.md, hallazgos 46-48. -->
-- Crear los secretos `GEMINI_API_KEY` y `RESEND_API_KEY` en Secret Manager (Claude Code
-  prepara los comandos `firebase functions:secrets:set …`; Andres los ejecuta porque
-  requieren su sesión y las claves).
+- Crear en Secret Manager los secretos que use el sitio (hoy `SAL_HASH` y `FORMSUBMIT_ALIAS`;
+  el asistente usa Vertex AI con la cuenta de servicio, sin clave de API ni `RESEND_API_KEY`).
+  Claude Code los crea con un script revisado que no muestra el valor; Andres solo pone la
+  clave que el sistema le exija a una persona, pedida con botón.
 - App Check: registrar la app web con reCAPTCHA Enterprise y compartir la **clave de
   sitio** (es pública; va en `.env` como `PUBLIC_RECAPTCHA_SITE_KEY`).
 - D4, D7.
