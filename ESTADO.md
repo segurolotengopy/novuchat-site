@@ -26,8 +26,8 @@
 
 **Fases 0, 1 y 2 construidas.** El sitio tiene sus dieciocho rutas y su sistema
 de diseño; el backend tiene las dos Functions, el RAG estricto y las islas que
-encienden el formulario y el asistente. Falta **generar el índice del RAG** (la
-única pieza que necesita la clave de Gemini), crear los secretos y desplegar.
+encienden el formulario y el asistente. (Estado de entonces; hoy el sitio
+está publicado y el asistente usa Vertex AI, sin clave de Gemini.)
 
 | Pieza | Estado |
 |---|---|
@@ -55,7 +55,7 @@ encienden el formulario y el asistente. Falta **generar el índice del RAG** (la
 | Identidad federada (WIF) | ✔ pool, proveedor y binding acotados al repositorio; `probar-identidad` en verde |
 | Identidades de despliegue | `deploy-previa` (solo Hosting, secreto del repositorio) y `deploy-production` (despliegue completo, **secreto del Environment**) |
 | Identidad legal | **provisional**: AAB1 / NIT 2441214012, solo en `/privacidad` y `/terminos` |
-| Secretos en Secret Manager | `SAL_HASH` ✔ · `FORMSUBMIT_ALIAS` con el marcador `sin-configurar`, que **falla el patrón a propósito** para que no se envíe nada hasta tener el alias real: el aviso por correo es opcional y el lead se guarda igual · `GEMINI_API_KEY` ya no se usa |
+| Secretos en Secret Manager | `SAL_HASH` ✔ · `FORMSUBMIT_ALIAS` con el alias real (versión 2, del 2026-09-05; el marcador `sin-configurar` de la versión 1 ya no rige). El aviso por correo es opcional y el lead se guarda igual; a 2026-12 FormSubmit falla (HTTP 522) y esos leads quedan con `avisado=false` · `GEMINI_API_KEY` y `RESEND_API_KEY` no se usan (el asistente va por Vertex AI con la cuenta de servicio) |
 | Índice compuesto de Firestore | ✔ declarado en `firestore.indexes.json` (la deduplicación lo exige en producción) |
 | Políticas TTL de Firestore | ✔ activas sobre `expira` en `turnos` y `limites`: se borran solos a los 90 días |
 | Rol de Vertex para las Functions | ✔ `roles/aiplatform.user` sobre la cuenta de servicio por defecto |
