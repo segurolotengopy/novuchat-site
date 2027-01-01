@@ -3,10 +3,10 @@
  * =============================================================================
  * LEADS GUARDADOS QUE NADIE HA AVISADO
  * =============================================================================
- * Mientras `FORMSUBMIT_ALIAS` no esté configurado, la Function guarda el lead en
- * Firestore con `avisado: false` y NO envía correo. Nada se pierde, pero nadie
- * se entera: si llega tráfico antes de cerrar esa configuración, los leads se
- * acumulan en silencio.
+ * Si el aviso por correo no sale (`FORMSUBMIT_ALIAS` sin configurar, o FormSubmit caído
+ * o sin responder), la Function guarda el lead en Firestore con `avisado: false` y NO
+ * envía correo. Nada se pierde, pero nadie se entera: mientras no se corrija la causa,
+ * los leads se acumulan en silencio.
  *
  * Esto es la contrapartida: permite recuperarlos sin consola y sin correo.
  *
@@ -67,7 +67,8 @@ if (!DETALLE) {
   }
   process.stdout.write(
     '\nSin datos personales. Use --detalle para ver el contacto.\n' +
-      'Lo de fondo se arregla configurando FORMSUBMIT_ALIAS en Secret Manager.\n',
+      'Causa posible: FORMSUBMIT_ALIAS sin configurar en Secret Manager, o FormSubmit caído\n' +
+      '(revise los registros de la Function `lead` antes de cambiar nada).\n',
   );
   process.exit(0);
 }
